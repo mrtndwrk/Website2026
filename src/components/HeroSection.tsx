@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Button } from "./ui/button";
+import { FolderOpen, Send } from "lucide-react";
 
 export function HeroSection() {
   const [canvasMousePosition, setCanvasMousePosition] =
@@ -67,18 +68,25 @@ export function HeroSection() {
         >
           <Button
             size="lg"
-            onClick={() => scrollToSection("selected-work")}
-            className="bg-[#2962FF] hover:bg-[#1e4dd8] text-white px-8 py-6 text-lg shadow-lg shadow-[#2962FF]/50 hover:shadow-[#2962FF]/70 transition-all rounded-full"
+            onClick={() => scrollToSection("work")}
+            className="group relative bg-[#2962FF] hover:bg-[#1e4dd8] text-white px-8 py-6 text-lg rounded-full overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(41,98,255,0.6)] active:scale-95 shadow-[0_0_20px_rgba(41,98,255,0.4)]"
           >
-            View Case Studies
+            <span className="absolute inset-0 bg-gradient-to-r from-[#00E5FF]/0 via-[#00E5FF]/30 to-[#00E5FF]/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+            <span className="relative flex items-center gap-2">
+              <FolderOpen className="h-5 w-5 group-hover:rotate-12 transition-transform duration-300" />
+              View Case Studies
+            </span>
           </Button>
           <Button
             size="lg"
             variant="outline"
-            onClick={() => scrollToSection("about")}
-            className="border-2 border-gray-700 hover:border-[#2962FF] text-white px-8 py-6 text-lg bg-transparent hover:bg-[#2962FF]/10 rounded-full"
+            onClick={() => scrollToSection("contact")}
+            className="group border-2 border-gray-700 hover:border-[#00E5FF] text-white hover:text-white px-8 py-6 text-lg bg-transparent hover:bg-[#00E5FF]/10 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(0,229,255,0.3)] active:scale-95"
           >
-            About Me
+            <span className="flex items-center gap-2">
+              <Send className="h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
+              Contact
+            </span>
           </Button>
         </motion.div>
       </div>

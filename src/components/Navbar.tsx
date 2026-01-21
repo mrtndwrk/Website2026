@@ -48,10 +48,10 @@ export const Navbar: React.FC = () => {
         {/* Desktop Contact Button */}
         <button 
           onClick={scrollToContact}
-          className="hidden lg:flex bg-[#2962FF] hover:bg-[#2962FF]/90 text-white text-sm font-bold px-5 py-2.5 rounded-full transition-all shadow-[0_0_15px_rgba(41,98,255,0.4)] hover:shadow-[0_0_25px_rgba(41,98,255,0.6)] items-center gap-2"
+          className="hidden lg:flex border border-gray-700 hover:border-[#00E5FF] text-gray-300 hover:text-white text-sm font-medium px-4 py-2 rounded-full transition-all items-center gap-2 hover:bg-[#00E5FF]/5"
         >
           <span>Contact</span>
-          <Send className="h-4 w-4" />
+          <Send className="h-3.5 w-3.5" />
         </button>
 
         {/* Mobile Hamburger Button */}
