@@ -18,6 +18,7 @@
         'lucide-react@0.487.0': 'lucide-react',
         'input-otp@1.4.2': 'input-otp',
         'figma:asset/a563862631480225d11ef0138aa7fa1f97d74efa.png': path.resolve(__dirname, './src/assets/a563862631480225d11ef0138aa7fa1f97d74efa.png'),
+        'figma:asset/246de1f315a2839114c0f799193152dec4109eda.png': path.resolve(__dirname, './src/assets/246de1f315a2839114c0f799193152dec4109eda.png'),
         'embla-carousel-react@8.6.0': 'embla-carousel-react',
         'cmdk@1.1.1': 'cmdk',
         'class-variance-authority@0.7.1': 'class-variance-authority',

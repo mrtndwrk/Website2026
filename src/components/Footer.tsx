@@ -1,23 +1,27 @@
-import { motion } from 'motion/react';
-import { Linkedin, Send } from 'lucide-react';
-import { Button } from './ui/button';
-import { Input } from './ui/input';
-import { Textarea } from './ui/textarea';
-import { Label } from './ui/label';
-import { useState } from 'react';
-import { toast } from 'sonner@2.0.3';
+import { motion } from "motion/react";
+import { Linkedin, Send } from "lucide-react";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { Textarea } from "./ui/textarea";
+import { Label } from "./ui/label";
+import { useState } from "react";
+import { toast } from "sonner@2.0.3";
 
 export function Footer() {
   const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    message: '',
+    name: "",
+    phone: "",
+    email: "",
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement
+    >,
+  ) => {
+    setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
     }));
@@ -25,17 +29,22 @@ export function Footer() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Validation
-    if (!formData.name || !formData.phone || !formData.email || !formData.message) {
-      toast.error('Please fill in all required fields');
+    if (
+      !formData.name ||
+      !formData.phone ||
+      !formData.email ||
+      !formData.message
+    ) {
+      toast.error("Please fill in all required fields");
       return;
     }
 
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
-      toast.error('Please enter a valid email address');
+      toast.error("Please enter a valid email address");
       return;
     }
 
@@ -43,15 +52,25 @@ export function Footer() {
 
     // Simulate form submission
     setTimeout(() => {
-      console.log('Form submitted:', formData);
-      toast.success('Message sent successfully! I\'ll get back to you soon.');
-      setFormData({ name: '', phone: '', email: '', message: '' });
+      console.log("Form submitted:", formData);
+      toast.success(
+        "Message sent successfully! I'll get back to you soon.",
+      );
+      setFormData({
+        name: "",
+        phone: "",
+        email: "",
+        message: "",
+      });
       setIsSubmitting(false);
     }, 1000);
   };
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#050505] to-black py-24 px-4 overflow-hidden">
+    <footer
+      id="contact"
+      className="relative bg-gradient-to-b from-[#050505] to-black py-24 px-4 overflow-hidden"
+    >
       {/* Background Effect */}
       <div className="absolute inset-0 opacity-30">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#2962FF] rounded-full blur-[120px]" />
@@ -75,7 +94,8 @@ export function Footer() {
               see results?
             </h2>
             <p className="text-xl text-gray-400">
-              Let's discuss how I can help transform your complex challenges into elegant solutions
+              Let's discuss how I can help transform your
+              complex challenges into elegant solutions
             </p>
           </motion.div>
 
@@ -105,8 +125,12 @@ export function Footer() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="phone" className="text-gray-300">
-                  Phone Number <span className="text-[#00E5FF]">*</span>
+                <Label
+                  htmlFor="phone"
+                  className="text-gray-300"
+                >
+                  Phone Number{" "}
+                  <span className="text-[#00E5FF]">*</span>
                 </Label>
                 <Input
                   id="phone"
@@ -138,8 +162,12 @@ export function Footer() {
             </div>
 
             <div className="space-y-2 mb-6">
-              <Label htmlFor="message" className="text-gray-300">
-                Message <span className="text-[#00E5FF]">*</span>
+              <Label
+                htmlFor="message"
+                className="text-gray-300"
+              >
+                Message{" "}
+                <span className="text-[#00E5FF]">*</span>
               </Label>
               <Textarea
                 id="message"
@@ -159,7 +187,7 @@ export function Footer() {
               className="w-full bg-gradient-to-r from-[#2962FF] to-[#00E5FF] hover:from-[#1e4dd8] hover:to-[#00c5d9] text-white font-semibold py-6 text-lg shadow-lg shadow-[#2962FF]/50 hover:shadow-[#00E5FF]/50 transition-all duration-300 rounded-full"
             >
               {isSubmitting ? (
-                'Sending...'
+                "Sending..."
               ) : (
                 <>
                   <Send className="w-5 h-5 mr-2" />
@@ -180,7 +208,7 @@ export function Footer() {
         >
           <div className="flex items-center gap-6">
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/martin-dworak/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-gray-400 hover:text-[#00E5FF] transition-colors"
@@ -191,15 +219,21 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-6 text-sm text-gray-500">
-            <a href="#" className="hover:text-gray-400 transition-colors">
+            <a
+              href="#"
+              className="hover:text-gray-400 transition-colors"
+            >
               Privacy Policy
             </a>
             <span>•</span>
-            <a href="#" className="hover:text-gray-400 transition-colors">
+            <a
+              href="#"
+              className="hover:text-gray-400 transition-colors"
+            >
               Legal
             </a>
             <span>•</span>
-            <span>© 2024 Martin Dworak</span>
+            <span>© 2026 Martin Dworak</span>
           </div>
         </motion.div>
       </div>

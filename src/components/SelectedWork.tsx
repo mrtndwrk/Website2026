@@ -45,7 +45,7 @@ export function SelectedWork() {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
 
   return (
-    <section id="selected-work" className="py-24 px-4 bg-[#050505]">
+    <section id="work" className="py-24 px-4 bg-[#050505]">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

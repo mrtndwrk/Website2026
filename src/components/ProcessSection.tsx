@@ -43,7 +43,7 @@ export function ProcessSection() {
   });
 
   return (
-    <section ref={containerRef} className="py-24 px-4 bg-[#050505] relative overflow-hidden">
+    <section id="process" ref={containerRef} className="py-24 px-4 bg-[#050505] relative overflow-hidden">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

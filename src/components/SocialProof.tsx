@@ -4,7 +4,7 @@ import { Quote } from 'lucide-react';
 const testimonials = [
   {
     id: 1,
-    quote: "Martin took our messy legacy dashboard and turned it into something our users actually enjoy using.",
+    quote: "Martin took our messy legacy dashboard and turned it into a mobile app our users actually enjoy using.",
     author: "Sarah Mitchell",
     role: "Product Director, TechCorp",
   },
