@@ -48,10 +48,11 @@ export function PortfolioEntry({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
-      className="w-full bg-[#0f0f0f]"
+      className="w-full bg-[#0f0f0f] border border-[#242424] overflow-hidden"
+      style={{ borderRadius: '32px' }}
     >
       {/* Header */}
-      <div className="border-b border-[#242424] bg-[#141414]">
+      <div className="border-b border-[#242424] bg-[#141414] rounded-t-[32px]">
         <div className="max-w-6xl mx-auto px-6 md:px-12 py-8">
           <button
             onClick={onClose}

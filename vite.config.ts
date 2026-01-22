@@ -17,7 +17,6 @@
         'next-themes@0.4.6': 'next-themes',
         'lucide-react@0.487.0': 'lucide-react',
         'input-otp@1.4.2': 'input-otp',
-        'figma:asset/d1c0f65d376675ce86eafff9089d3ae8dceeb932.png': path.resolve(__dirname, './src/assets/d1c0f65d376675ce86eafff9089d3ae8dceeb932.png'),
         'figma:asset/246de1f315a2839114c0f799193152dec4109eda.png': path.resolve(__dirname, './src/assets/246de1f315a2839114c0f799193152dec4109eda.png'),
         'embla-carousel-react@8.6.0': 'embla-carousel-react',
         'cmdk@1.1.1': 'cmdk',
