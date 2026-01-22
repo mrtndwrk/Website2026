@@ -85,7 +85,7 @@ export function HeroSection() {
           >
             <span className="flex items-center gap-2">
               <Send className="h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
-              Contact
+              Contact Me
             </span>
           </Button>
         </motion.div>

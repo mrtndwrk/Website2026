@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { MapPin, Code, Dumbbell } from "lucide-react";
-import portraitImage from "figma:asset/a563862631480225d11ef0138aa7fa1f97d74efa.png";
+import portraitImage from "figma:asset/d1c0f65d376675ce86eafff9089d3ae8dceeb932.png";
 
 export function AboutSection() {
   return (
@@ -33,11 +33,14 @@ export function AboutSection() {
               <div className="absolute -inset-1 bg-gradient-to-r from-[#2962FF] to-[#00E5FF] rounded-2xl blur-2xl opacity-20 transition duration-500" />
 
               {/* Image Container */}
-              <div className="relative rounded-2xl overflow-hidden border border-gray-800/40">
+              <div className="relative rounded-2xl overflow-hidden">
                 <img
                   src={portraitImage}
                   alt="Martin Dworak"
-                  className="w-full aspect-[3/4] object-cover grayscale"
+                  className="w-full aspect-[3/4] object-contain grayscale"
+                  style={{
+                    filter: 'grayscale(100%)'
+                  }}
                 />
               </div>
 
