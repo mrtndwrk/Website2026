@@ -6,6 +6,7 @@ import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
 import { useState } from "react";
 import { toast } from "sonner@2.0.3";
+import { publicAnonKey } from "../utils/supabase/info";
 
 export function Footer() {
   const [formData, setFormData] = useState({
@@ -50,9 +51,29 @@ export function Footer() {
 
     setIsSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
-      console.log("Form submitted:", formData);
+    try {
+      const response = await fetch(
+        "https://daszszjdxextknexrapo.supabase.co/functions/v1/make-server-0428df57/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${publicAnonKey}`,
+            "apikey": publicAnonKey,
+          },
+          body: JSON.stringify(formData),
+        }
+      );
+
+      if (!response.ok) {
+        const data = await response.json();
+        console.error("Form submission error:", data);
+        toast.error(data.error || "Failed to send message. Please try again.");
+        return;
+      }
+
+      const data = await response.json();
+      console.log("Form submitted successfully:", data);
       toast.success(
         "Message sent successfully! I'll get back to you soon.",
       );
@@ -62,8 +83,12 @@ export function Footer() {
         email: "",
         message: "",
       });
+    } catch (error) {
+      console.error("Form submission error:", error);
+      toast.error("Failed to send message. Please check your connection and try again.");
+    } finally {
       setIsSubmitting(false);
-    }, 1000);
+    }
   };
 
   return (
