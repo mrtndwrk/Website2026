@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Send, Menu, X } from "lucide-react";
-import faviconImage from "figma:asset/246de1f315a2839114c0f799193152dec4109eda.png";
+import faviconImage from "../assets/246de1f315a2839114c0f799193152dec4109eda.png";
 
 export const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

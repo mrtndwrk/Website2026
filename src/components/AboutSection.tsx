@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { MapPin, Code, Dumbbell } from "lucide-react";
-import portraitImage from "figma:asset/d1c0f65d376675ce86eafff9089d3ae8dceeb932.png";
+import portraitImage from "../assets/d1c0f65d376675ce86eafff9089d3ae8dceeb932.png";
 
 export function AboutSection() {
   return (
