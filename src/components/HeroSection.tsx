@@ -74,7 +74,7 @@ export function HeroSection() {
             <span className="absolute inset-0 bg-gradient-to-r from-[#00E5FF]/0 via-[#00E5FF]/30 to-[#00E5FF]/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
             <span className="relative flex items-center gap-2">
               <FolderOpen className="h-5 w-5 group-hover:rotate-12 transition-transform duration-300" />
-              View Case Studies
+              View References
             </span>
           </Button>
           <Button
