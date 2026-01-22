@@ -1,48 +1,58 @@
-import { motion } from 'motion/react';
-import { ArrowRight, CheckCircle } from 'lucide-react';
-import { useState } from 'react';
+import { motion } from "motion/react";
+import { ArrowRight, CheckCircle } from "lucide-react";
+import { useState } from "react";
 
 const projects = [
   {
     id: 1,
-    title: 'Enterprise Dashboard Redesign',
-    tag: 'Complex Data',
-    description: 'Transformed a data-heavy analytics platform into an intuitive decision-making tool.',
-    metric: 'WCAG AAA Compliant',
-    image: 'https://images.unsplash.com/photo-1759752394755-1241472b589d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbnRlcnByaXNlJTIwZGFzaGJvYXJkJTIwc2NyZWVufGVufDF8fHx8MTc2ODY3NDg1MHww&ixlib=rb-4.1.0&q=80&w=1080',
-    gridClass: 'md:col-span-2 md:row-span-2',
+    title: "Enterprise Dashboard Redesign",
+    tag: "Complex Data",
+    description:
+      "Transformed a data-heavy analytics platform into an intuitive decision-making tool.",
+    metric: "WCAG AAA Compliant",
+    image:
+      "https://images.unsplash.com/photo-1759752394755-1241472b589d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbnRlcnByaXNlJTIwZGFzaGJvYXJkJTIwc2NyZWVufGVufDF8fHx8MTc2ODY3NDg1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+    gridClass: "md:col-span-2 md:row-span-2",
   },
   {
     id: 2,
-    title: 'FinTech Mobile App',
-    tag: 'Accessibility',
-    description: 'Built an inclusive banking experience for users of all abilities.',
-    metric: 'WCAG AA Compliant',
-    image: 'https://images.unsplash.com/photo-1681826291722-70bd7e9e6fc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBiYW5raW5nJTIwYXBwfGVufDF8fHx8MTc2ODYyMDg3MXww&ixlib=rb-4.1.0&q=80&w=1080',
-    gridClass: 'md:col-span-1 md:row-span-1',
+    title: "FinTech Mobile App",
+    tag: "Accessibility",
+    description:
+      "Built an inclusive banking experience for users of all abilities.",
+    metric: "WCAG AA Compliant",
+    image:
+      "https://images.unsplash.com/photo-1681826291722-70bd7e9e6fc3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBiYW5raW5nJTIwYXBwfGVufDF8fHx8MTc2ODYyMDg3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+    gridClass: "md:col-span-1 md:row-span-1",
   },
   {
     id: 3,
-    title: 'SaaS Design System',
-    tag: 'Scalability',
-    description: 'Created a comprehensive design system for rapid product development.',
-    metric: '150+ Components',
-    image: 'https://images.unsplash.com/photo-1756576357697-13dfc5fff61c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNpZ24lMjBzeXN0ZW0lMjBpbnRlcmZhY2V8ZW58MXx8fHwxNzY4Njc0ODUwfDA&ixlib=rb-4.1.0&q=80&w=1080',
-    gridClass: 'md:col-span-1 md:row-span-1',
+    title: "SaaS Design System",
+    tag: "Scalability",
+    description:
+      "Created a comprehensive design system for rapid product development.",
+    metric: "150+ Components",
+    image:
+      "https://images.unsplash.com/photo-1756576357697-13dfc5fff61c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNpZ24lMjBzeXN0ZW0lMjBpbnRlcmZhY2V8ZW58MXx8fHwxNzY4Njc0ODUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    gridClass: "md:col-span-1 md:row-span-1",
   },
   {
     id: 4,
-    title: 'Healthcare Portal',
-    tag: 'Complex Systems',
-    description: 'Simplified patient data management for healthcare providers.',
-    metric: 'HIPAA Compliant',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    gridClass: 'md:col-span-2 md:row-span-1',
+    title: "Healthcare Portal",
+    tag: "Complex Systems",
+    description:
+      "Simplified patient data management for healthcare providers.",
+    metric: "HIPAA Compliant",
+    image:
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+    gridClass: "md:col-span-2 md:row-span-1",
   },
 ];
 
 export function SelectedWork() {
-  const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const [hoveredId, setHoveredId] = useState<number | null>(
+    null,
+  );
 
   return (
     <section id="work" className="py-24 px-4 bg-[#050505]">
@@ -59,6 +69,13 @@ export function SelectedWork() {
           </h2>
           <p className="text-xl text-gray-400">
             Transforming complexity into clarity
+          </p>
+          <p className="text-sm text-gray-500 mt-4 max-w-2xl mx-auto">
+            Due to NDAs, full case studies cannot be published
+            publicly.{" "}
+          <br></br>
+            Please contact me directly to learn more about my
+            professional work.
           </p>
         </motion.div>
 
@@ -133,7 +150,9 @@ export function SelectedWork() {
                   className="flex items-center gap-2 text-[#00E5FF]"
                 >
                   <CheckCircle className="w-5 h-5" />
-                  <span className="font-mono text-sm">{project.metric}</span>
+                  <span className="font-mono text-sm">
+                    {project.metric}
+                  </span>
                   {hoveredId === project.id && (
                     <ArrowRight className="w-5 h-5 ml-2 animate-pulse" />
                   )}

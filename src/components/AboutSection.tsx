@@ -88,7 +88,7 @@ export function AboutSection() {
               <p>
                 My{" "}
                 <span className="relative inline-block">
-                  <span className="relative z-10 text-[#2962FF] font-bold">
+                  <span className="relative z-10 text-[#5B8DFF] font-bold">
                     background in Software Engineering
                   </span>
                   <span className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-r from-[#2962FF]/30 to-[#00E5FF]/30 blur-sm" />
@@ -125,7 +125,7 @@ export function AboutSection() {
                       <h4 className="text-xl md:text-2xl font-bold text-white tracking-tight">
                         BSc Software Engineering
                       </h4>
-                      <p className="text-[#2962FF] text-base font-medium mt-1">
+                      <p className="text-[#5B8DFF] text-base font-medium mt-1">
                         University of Applied Sciences
                         Burgenland
                       </p>

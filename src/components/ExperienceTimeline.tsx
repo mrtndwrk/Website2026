@@ -103,7 +103,7 @@ export function ExperienceTimeline() {
             </p>
           </div>
           <a
-            className="hidden md:flex items-center gap-2 text-white border-b border-white/20 pb-1 hover:border-[#2962FF] transition-colors"
+            className="flex items-center gap-2 text-white border-b border-white/20 pb-1 hover:border-[#2962FF] transition-colors"
             href="https://www.linkedin.com/in/martin-dworak/"
             target="_blank"
             rel="noopener noreferrer"
@@ -115,7 +115,7 @@ export function ExperienceTimeline() {
 
         <div className="relative">
           {/* Timeline Line */}
-          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-0.5 bg-gray-800">
+          <div className="absolute left-4 md:left-8 top-0 bottom-0 w-0.5 bg-gray-800 -translate-x-1/2">
             <motion.div
               className="absolute top-0 left-0 right-0 bg-gradient-to-b from-[#2962FF] via-[#00E5FF] to-[#2962FF]"
               style={{ height: lineHeight }}
@@ -138,7 +138,7 @@ export function ExperienceTimeline() {
                     duration: 0.6,
                     delay: index * 0.1,
                   }}
-                  className="relative pl-12 md:pl-24"
+                  className="relative pl-16 md:pl-24"
                 >
                   {/* Icon */}
                   <motion.div
@@ -148,7 +148,7 @@ export function ExperienceTimeline() {
                       duration: 0.5,
                       delay: index * 0.1,
                     }}
-                    className="absolute left-0 md:left-8 -translate-x-1/2"
+                    className="absolute left-4 md:left-8 -translate-x-1/2"
                   >
                     <div
                       className={`w-12 h-12 rounded-full flex items-center justify-center ${
@@ -181,7 +181,7 @@ export function ExperienceTimeline() {
                     className="space-y-4"
                   >
                     {/* Header with Title and Period */}
-                    <div className="flex justify-between items-start gap-4">
+                    <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 md:gap-4">
                       <div>
                         <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
                           {exp.title}
@@ -190,7 +190,7 @@ export function ExperienceTimeline() {
                           {exp.organization}
                         </p>
                       </div>
-                      <span className="px-4 py-1.5 bg-[#1a1a1a] border border-gray-800 rounded-full text-xs text-gray-400 font-mono whitespace-nowrap">
+                      <span className="px-4 py-1.5 bg-[#1a1a1a] border border-gray-800 rounded-full text-xs text-gray-200 font-mono whitespace-nowrap w-fit">
                         {exp.period}
                       </span>
                     </div>

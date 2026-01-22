@@ -78,14 +78,14 @@ export function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[40%_60%] gap-12 items-start mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,40%)_minmax(0,60%)] gap-12 items-start mb-12">
           {/* Headline Section */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:pt-8"
+            className="lg:pt-8 min-w-0"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-2">
               Ready to
@@ -175,8 +175,8 @@ export function Footer() {
                 value={formData.message}
                 onChange={handleChange}
                 required
-                rows={5}
-                className="bg-black/50 border-gray-700 focus:border-[#2962FF] text-white resize-none"
+                rows={10}
+                className="bg-black/50 border-gray-700 focus:border-[#2962FF] text-white resize-none min-h-[160px]"
                 placeholder="Tell me about your project..."
               />
             </div>
@@ -184,15 +184,16 @@ export function Footer() {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-gradient-to-r from-[#2962FF] to-[#00E5FF] hover:from-[#1e4dd8] hover:to-[#00c5d9] text-white font-semibold py-6 text-lg shadow-lg shadow-[#2962FF]/50 hover:shadow-[#00E5FF]/50 transition-all duration-300 rounded-full"
+              className="group relative w-full bg-[#2962FF] hover:bg-[#1e4dd8] text-white font-semibold py-6 text-lg rounded-full overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(41,98,255,0.6)] active:scale-95 shadow-[0_0_20px_rgba(41,98,255,0.4)]"
             >
+              <span className="absolute inset-0 bg-gradient-to-r from-[#00E5FF]/0 via-[#00E5FF]/30 to-[#00E5FF]/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
               {isSubmitting ? (
-                "Sending..."
+                <span className="relative">Sending...</span>
               ) : (
-                <>
-                  <Send className="w-5 h-5 mr-2" />
+                <span className="relative flex items-center justify-center gap-2">
+                  <Send className="w-5 h-5" />
                   Send Message
-                </>
+                </span>
               )}
             </Button>
           </motion.form>
