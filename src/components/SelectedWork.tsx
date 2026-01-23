@@ -2,17 +2,17 @@ import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { useState, useRef, useEffect, Fragment } from "react";
 import { PortfolioEntry } from "./PortfolioEntry";
+import lifeCoachWebsiteImage from "../assets/life-coach-website.png";
 
 const projects = [
   {
     id: 1,
-    title: "Enterprise Dashboard Redesign",
-    tag: "Complex Data",
+    title: "Life Coach Website",
+    tag: "B2C Website",
     description:
-      "Transformed a data-heavy analytics platform into an intuitive decision-making tool.",
+      "Designed and crafted a personal Website for a Life Coach",
     metric: "WCAG AAA Compliant",
-    image:
-      "https://images.unsplash.com/photo-1759752394755-1241472b589d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbnRlcnByaXNlJTIwZGFzaGJvYXJkJTIwc2NyZWVufGVufDF8fHx8MTc2ODY3NDg1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+    image: lifeCoachWebsiteImage,
     gridClass: "md:col-span-2 md:row-span-2",
     pages: [
       {
