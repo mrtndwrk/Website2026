@@ -6,6 +6,8 @@ import lifeCoachWebsiteImage from "../assets/life-coach-website.png";
 import lifeCoachPage1 from "../assets/life-coach-p1.png";
 import lifeCoachPage2 from "../assets/life-coach-p2.png";
 import lifeCoachPage3 from "../assets/life-coach-p3.png";
+import articleConfiguratorImage from "../assets/article-configurator.png";
+import productionCockpitImage from "../assets/production-cockpit.png";
 
 const projects = [
   {
@@ -39,8 +41,8 @@ const projects = [
   },
   {
     id: 2,
-    title: "FinTech Mobile App",
-    tag: "Accessibility",
+    title: "ERP Mobile App",
+    tag: "B2B SaaS",
     description:
       "Built an inclusive banking experience for users of all abilities.",
     metric: "WCAG AA Compliant",
@@ -73,13 +75,11 @@ const projects = [
   },
   {
     id: 3,
-    title: "SaaS Design System",
-    tag: "Scalability",
-    description:
-      "Created a comprehensive design system for rapid product development.",
-    metric: "150+ Components",
-    image:
-      "https://images.unsplash.com/photo-1756576357697-13dfc5fff61c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNpZ24lMjBzeXN0ZW0lMjBpbnRlcmZhY2V8ZW58MXx8fHwxNzY4Njc0ODUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    title: "Article Configurator",
+    tag: "B2B SaaS",
+    description: "Custom article configuration tool for enterprise workflows.",
+    metric: "Efficiency Increase",
+    image: articleConfiguratorImage,
     gridClass: "md:col-span-1 md:row-span-1",
     pages: [
       {
@@ -100,12 +100,12 @@ const projects = [
   },
   {
     id: 4,
-    title: "Healthcare Portal",
-    tag: "Complex Systems",
-    description: "Simplified patient data management for healthcare providers.",
-    metric: "HIPAA Compliant",
-    image:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+    title: "Production Cockpit for Joiners",
+    tag: "B2B SaaS",
+    description:
+      "Digital transformation of traditional joinery production lines.",
+    metric: "IoT Integrated",
+    image: productionCockpitImage,
     gridClass: "md:col-span-2 md:row-span-1",
     pages: [
       {
@@ -158,7 +158,9 @@ export function SelectedWork() {
   };
 
   const handleProjectClick = (id: number) => {
-    setSelectedProjectId(id);
+    if (id === 1) {
+      setSelectedProjectId(id);
+    }
   };
 
   return (
@@ -195,8 +197,14 @@ export function SelectedWork() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`${project.gridClass} relative group overflow-hidden rounded-2xl cursor-pointer`}
-                onMouseEnter={() => setHoveredId(project.id)}
+                className={`${project.gridClass} relative overflow-hidden rounded-2xl ${
+                  project.id === 1
+                    ? "group cursor-pointer"
+                    : "cursor-default grayscale opacity-50"
+                }`}
+                onMouseEnter={() =>
+                  project.id === 1 && setHoveredId(project.id)
+                }
                 onMouseLeave={() => setHoveredId(null)}
                 onClick={() => handleProjectClick(project.id)}
               >
@@ -224,11 +232,16 @@ export function SelectedWork() {
                       opacity: hoveredId === project.id ? 1 : 0.9,
                     }}
                     transition={{ duration: 0.3 }}
-                    className="inline-flex items-center gap-2 self-start"
+                    className="flex flex-wrap items-center gap-3 self-start"
                   >
                     <span className="px-4 py-2 backdrop-blur-xl bg-white/25 border border-white/40 rounded-full text-sm font-semibold text-white shadow-lg">
                       {project.tag}
                     </span>
+                    {project.id !== 1 && (
+                      <span className="px-4 py-2 backdrop-blur-md bg-black/40 border border-white/10 rounded-full text-[10px] uppercase tracking-widest font-bold text-gray-300 shadow-lg">
+                        NDA Restricted
+                      </span>
+                    )}
                   </motion.div>
 
                   {/* Bottom section: Title + Description */}
