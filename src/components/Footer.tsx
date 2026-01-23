@@ -18,9 +18,7 @@ export function Footer() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement
-    >,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     setFormData((prev) => ({
       ...prev,
@@ -58,11 +56,11 @@ export function Footer() {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${publicAnonKey}`,
-            "apikey": publicAnonKey,
+            Authorization: `Bearer ${publicAnonKey}`,
+            apikey: publicAnonKey,
           },
           body: JSON.stringify(formData),
-        }
+        },
       );
 
       if (!response.ok) {
@@ -74,9 +72,7 @@ export function Footer() {
 
       const data = await response.json();
       console.log("Form submitted successfully:", data);
-      toast.success(
-        "Message sent successfully! I'll get back to you soon.",
-      );
+      toast.success("Message sent successfully! I'll get back to you soon.");
       setFormData({
         name: "",
         phone: "",
@@ -85,7 +81,9 @@ export function Footer() {
       });
     } catch (error) {
       console.error("Form submission error:", error);
-      toast.error("Failed to send message. Please check your connection and try again.");
+      toast.error(
+        "Failed to send message. Please check your connection and try again.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -119,8 +117,8 @@ export function Footer() {
               see results?
             </h2>
             <p className="text-xl text-gray-400">
-              Let's discuss how I can help transform your
-              complex challenges into elegant solutions
+              Let's discuss how I can help transform your complex challenges
+              into elegant solutions
             </p>
           </motion.div>
 
@@ -150,12 +148,8 @@ export function Footer() {
               </div>
 
               <div className="space-y-2">
-                <Label
-                  htmlFor="phone"
-                  className="text-gray-300"
-                >
-                  Phone Number{" "}
-                  <span className="text-[#00E5FF]">*</span>
+                <Label htmlFor="phone" className="text-gray-300">
+                  Phone Number <span className="text-[#00E5FF]">*</span>
                 </Label>
                 <Input
                   id="phone"
@@ -187,12 +181,8 @@ export function Footer() {
             </div>
 
             <div className="space-y-2 mb-6">
-              <Label
-                htmlFor="message"
-                className="text-gray-300"
-              >
-                Message{" "}
-                <span className="text-[#00E5FF]">*</span>
+              <Label htmlFor="message" className="text-gray-300">
+                Message <span className="text-[#00E5FF]">*</span>
               </Label>
               <Textarea
                 id="message"
@@ -245,20 +235,14 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-6 text-sm text-gray-500">
-            <a
-              href="#"
-              className="hover:text-gray-400 transition-colors"
-            >
-              Privacy Policy
+            <a href="#" className="hover:text-gray-400 transition-colors">
+              {/* Privacy Policy */}
             </a>
-            <span>•</span>
-            <a
-              href="#"
-              className="hover:text-gray-400 transition-colors"
-            >
-              Legal
+            {/* <span>•</span> */}
+            <a href="#" className="hover:text-gray-400 transition-colors">
+              {/* Legal */}
             </a>
-            <span>•</span>
+            {/* <span>•</span> */}
             <span>© 2026 Martin Dworak</span>
           </div>
         </motion.div>
