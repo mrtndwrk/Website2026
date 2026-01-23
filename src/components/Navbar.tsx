@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Send, Menu, X } from "lucide-react";
-import faviconImage from "../assets/246de1f315a2839114c0f799193152dec4109eda.png";
+import faviconImage from "../assets/favicon-black.png";
 
 export const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,7 +15,14 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["hero", "work", "process", "about", "experience", "contact"];
+      const sections = [
+        "hero",
+        "work",
+        "process",
+        "about",
+        "experience",
+        "contact",
+      ];
       const scrollPosition = window.scrollY + window.innerHeight / 3;
 
       for (const sectionId of sections) {
@@ -38,8 +45,8 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const scrollToContact = () => {
-    const contactSection = document.querySelector('#contact');
-    contactSection?.scrollIntoView({ behavior: 'smooth' });
+    const contactSection = document.querySelector("#contact");
+    contactSection?.scrollIntoView({ behavior: "smooth" });
     setIsMenuOpen(false);
   };
 
@@ -54,9 +61,9 @@ export const Navbar: React.FC = () => {
         {/* Logo */}
         <a href="#hero" className="flex items-center gap-2 pl-4">
           <div className="h-8 w-8 bg-white rounded-full flex items-center justify-center p-1.5">
-            <img 
-              src={faviconImage} 
-              alt="Martin Dworak Logo" 
+            <img
+              src={faviconImage}
+              alt="Martin Dworak Logo"
               className="w-full h-full object-contain"
             />
           </div>
@@ -80,7 +87,7 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Desktop Contact Button */}
-        <button 
+        <button
           onClick={scrollToContact}
           className="hidden lg:flex border border-gray-700/50 hover:border-[#00E5FF]/50 text-gray-300 hover:text-white text-sm font-medium px-4 py-2 rounded-full transition-all duration-300 items-center gap-2 hover:bg-[#00E5FF]/10 hover:shadow-lg hover:shadow-[#00E5FF]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] active:scale-95 active:bg-[#00E5FF]/20 backdrop-blur-sm"
         >
