@@ -2,7 +2,7 @@
   "name": "Portfolio Website for Martin Dworak",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://mrtndwrk.github.io/Website2026/",
+  "homepage": "https://martindworak.com",
   "dependencies": {
     "@jsr/supabase__supabase-js": "^2.49.8",
     "@radix-ui/react-accordion": "^1.2.3",
