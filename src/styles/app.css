@@ -31,6 +31,12 @@
   --md-error: #b3261e;
   --md-error-on-inverse: #f2b8b5;
   --md-scrim: rgb(0 0 0 / 0.32);
+  /* Feature panels (contact, case study call-to-action) stay dark in both themes. */
+  --md-feature: #303030;
+  --md-on-feature: #f2f2f2;
+  --md-feature-accent: #a8c7fa;
+  --md-on-feature-accent: #062e6f;
+  --md-feature-error: #f2b8b5;
   /* "light dark" tells browsers the page has its own dark theme, so they
      don't apply automatic darkening on top of it. */
   color-scheme: light dark;
@@ -68,6 +74,8 @@
     --md-inverse-primary: #0b57d0;
     --md-error: #f2b8b5;
     --md-error-on-inverse: #b3261e;
+    --md-feature: #282a2c;
+    --md-on-feature: #e3e3e3;
     color-scheme: dark;
   }
 }
@@ -99,6 +107,8 @@
   --md-inverse-primary: #0b57d0;
   --md-error: #f2b8b5;
   --md-error-on-inverse: #b3261e;
+  --md-feature: #282a2c;
+  --md-on-feature: #e3e3e3;
   color-scheme: dark;
 }
 
@@ -131,6 +141,11 @@
   --color-inverse-primary: var(--md-inverse-primary);
   --color-error: var(--md-error);
   --color-error-on-inverse: var(--md-error-on-inverse);
+  --color-feature: var(--md-feature);
+  --color-on-feature: var(--md-on-feature);
+  --color-feature-accent: var(--md-feature-accent);
+  --color-on-feature-accent: var(--md-on-feature-accent);
+  --color-feature-error: var(--md-feature-error);
 
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
@@ -138,21 +153,27 @@
   --breakpoint-md: 900px;
 }
 
+/* Page background, text color and font sit outside any layer on purpose:
+   layered rules lose to unlayered ones, so base styles injected by a host page
+   (an embedding preview, an in-app browser, an extension) would otherwise
+   override the theme. */
+html {
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+body {
+  margin: 0;
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
 @layer base {
-  html {
-    background: var(--md-surface);
-    scroll-behavior: smooth;
-    scroll-padding-top: 88px;
-  }
-  body {
-    margin: 0;
-    background: var(--md-surface);
-    color: var(--md-on-surface);
-    font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
   :focus-visible {
     outline: 3px solid var(--md-primary);
     outline-offset: 2px;

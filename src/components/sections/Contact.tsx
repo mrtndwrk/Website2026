@@ -44,7 +44,6 @@ export function Contact() {
   const validate = () => {
     const next: typeof errors = {};
     if (!form.name.trim()) next.name = "Enter your name.";
-    if (!form.phone.trim()) next.phone = "Enter your phone number.";
     if (!emailPattern.test(form.email)) next.email = "Enter a valid email address, like name@company.com.";
     if (!form.message.trim()) next.message = "Write a short message.";
     setErrors(next);
@@ -88,7 +87,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="pb-6">
       <div className="wrap">
-        <div className="grid gap-10 rounded-[32px] bg-inverse-surface p-[clamp(28px,5vw,56px)] text-inverse-on-surface md:grid-cols-2 md:rounded-[48px]">
+        <div className="grid gap-10 rounded-[32px] bg-feature p-[clamp(28px,5vw,56px)] text-on-feature md:grid-cols-2 md:rounded-[48px]">
           <div>
             <h2 id="contact-title" className="m-0 mb-4 text-[clamp(34px,4.4vw,56px)] font-medium leading-[1.05] tracking-[-0.03em]">
               Let's talk about your product.
@@ -111,7 +110,7 @@ export function Contact() {
             />
             <div className="grid gap-4 sm:grid-cols-2">
               <TextField id="contact-name" name="name" label="Name" autoComplete="name" value={form.name} onChange={onChange} error={errors.name} required />
-              <TextField id="contact-phone" name="phone" label="Phone number" type="tel" autoComplete="tel" value={form.phone} onChange={onChange} error={errors.phone} required />
+              <TextField id="contact-phone" name="phone" label="Phone number (optional)" type="tel" autoComplete="tel" value={form.phone} onChange={onChange} />
             </div>
             <TextField id="contact-email" name="email" label="Email" type="email" autoComplete="email" value={form.email} onChange={onChange} error={errors.email} required />
             <SelectField id="contact-topic" name="topic" label="Topic" value={form.topic} onChange={onChange} options={topics} />

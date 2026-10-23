@@ -1,5 +1,5 @@
-// All site copy lives here. Sources: the previous site, the CV bullets in the
-// old ExperienceTimeline, and the owner's answers. Nothing here is invented.
+// All site copy lives here. Sources: the previous site, the owner's CV, and the
+// owner's answers. Nothing here is invented.
 
 export const LINKEDIN_URL = "https://www.linkedin.com/in/martin-dworak/";
 export const LIFE_COACH_URL = "https://karolinapuskas.at";
@@ -87,12 +87,14 @@ export const experience = [
     logo: "cadt",
     period: "Since 04/2025",
     bullets: [
+      "Planned and hosted design, requirement-engineering, and discovery workshops with clients and internal stakeholders, aligning product vision and translating insights into actionable design requirements.",
+      "Built an AI-powered pipeline that automatically converts incoming prototype requests into interactive, high-fidelity prototypes, cutting prototype turnaround time by 50%.",
+      "Integrated AI tools throughout the design and development process, from AI-assisted user research and prototyping to vibe coding for rapid technical validation of ideas.",
+      "Built the Design System for a complex B2B desktop app from the ground up, with components and tokens that kept the whole product suite visually consistent.",
       "Led the design of a cross-platform B2B SaaS mobile app (iOS/Android), defining the core architecture and interaction patterns from scratch.",
-      "Achieved an 80% reduction in customer support tickets by identifying pain points and optimizing the UX, significantly lowering operational costs.",
-      "Designed a feature rich web configurator for the carpentry/joinery industry, enabling 95% of users to draft and configure products without prior onboarding.",
-      "Orchestrated the full product design lifecycle, from initial stakeholder discovery and user research to high-fidelity prototyping and final developer handover.",
-      "Mentored and upskilled a junior designer, conducting design reviews and fostering a culture of best practices and accessibility awareness.",
-      "Facilitated cross-functional collaboration between Product Owners, Developers, and Stakeholders to translate complex (technical) requirements into intuitive user interfaces.",
+      "Cut customer support tickets by 80% by tracking down UX pain points and fixing them.",
+      "Designed a feature-rich web configurator for the carpentry/joinery industry, enabling 95% of users to draft and configure products without prior onboarding.",
+      "Mentored a junior designer through regular design reviews, and used those sessions to push accessibility and design-system practices across the team.",
     ],
   },
   {
@@ -101,12 +103,12 @@ export const experience = [
     logo: "ebcont",
     period: "10/2024 – 01/2025",
     bullets: [
-      "Created a low-fidelity component library from scratch in Figma to streamline design workflows",
-      "Expanded and maintained a scalable design system in Figma for consistency across products",
-      "Ensured accessibility and usability by applying WCAG guidelines and UX best practices",
-      "Designed wireframes for a large-scale project replacing an outdated tool",
-      "Developed high-fidelity screen designs and interactive prototypes for B2B Web Application",
-      "Led the redesign of an existing tool, implementing it with HTML, CSS, and JavaScript, and deploying it on our server",
+      "Built a low-fidelity component library from scratch in Figma.",
+      "Expanded and maintained a scalable design system in Figma for consistency across products.",
+      "Audited existing screens against WCAG guidelines and fixed what didn't pass.",
+      "Designed wireframes for a large-scale project to replace an outdated internal tool.",
+      "Developed high-fidelity screen designs and interactive prototypes for a B2B web application.",
+      "Led the redesign and front-end implementation of an internal auditing tool (HTML, CSS, JavaScript), deploying it to production.",
     ],
   },
   {
@@ -115,12 +117,12 @@ export const experience = [
     logo: "erste-digital",
     period: "09/2023 – 08/2024",
     bullets: [
-      "Improved a major internal tool by developing new features and enhancements in Angular",
-      "Built reusable HTML/SASS components based on our Sketch design system",
-      "Planned and facilitated research workshops to gather user insights",
-      "Designed wireframes and high-fidelity screen designs for B2B applications",
-      "Expanded and maintained our design system for consistency across applications",
-      "Conducted usability testing to validate design decisions and improve user experience",
+      "Extended a major internal Angular application with new features.",
+      "Built reusable HTML/SASS components based on our Sketch design system.",
+      "Planned research workshops to gather user insights.",
+      "Designed wireframes and high-fidelity screen designs for B2B applications.",
+      "Kept our design system current as new applications came online.",
+      "Ran usability tests to validate design decisions before they shipped.",
     ],
   },
   {
@@ -129,13 +131,21 @@ export const experience = [
     logo: "new-work",
     period: "11/2022 – 08/2023",
     bullets: [
-      "Designed and Developed templates using HTML, CSS, and PHP for B2B SAAS clients",
-      "Resolved diverse technical issues faced by customers with efficient problem-solving",
-      "Optimized and streamlined the customer support workflow for better efficiency",
-      "Increased customer satisfaction through high-quality support and effective issue resolution",
+      "Designed and developed templates using HTML, CSS, and PHP for B2B SaaS clients.",
+      "Diagnosed and resolved technical issues for B2B SaaS clients, cutting resolution times.",
     ],
   },
 ] as const;
+
+// "Additional Experience" from the CV.
+export const additionalExperience = [
+  { title: "IT Administrator", organization: "Heiss & Süss GmbH", period: "08/2022 – 10/2022" },
+  { title: "Sales Worker", organization: "BILLA AG", period: "09/2020 – 07/2022" },
+  { title: "Service Consultant", organization: "Oberbank AG", period: "06/2019 – 09/2020" },
+  { title: "Shop Consultant (Business & Private)", organization: "Fairconnect GmbH", period: "02/2019 – 05/2019" },
+  { title: "Shop Consultant (Business & Private)", organization: "A1 Telekom Austria AG", period: "09/2017 – 10/2018" },
+  { title: "Apprenticeship Salesman (Telecommunication)", organization: "A1 Telekom Austria AG", period: "09/2014 – 08/2017" },
+];
 
 export const lifeCoachCaseStudy = [
   {

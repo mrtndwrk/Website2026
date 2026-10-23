@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes 
 import { Icon } from "./Icon";
 
 // Material 3 outlined text field with a floating label. Built for the contact
-// card, which sits on the inverse surface, so errors use the inverse error color.
+// card, which sits on a dark feature panel, so errors use the feature error color.
 
 const control =
   "peer w-full rounded-xl border border-outline bg-surface px-4 pb-2 pt-[22px] text-base text-on-surface outline-none transition-colors focus:border-2 focus:border-primary focus:px-[15px] aria-[invalid=true]:border-2 aria-[invalid=true]:border-error aria-[invalid=true]:px-[15px]";
@@ -24,7 +24,7 @@ type TextFieldProps = BaseProps &
 
 function ErrorText({ id, error }: { id: string; error?: string }) {
   return error ? (
-    <p id={`${id}-error`} className="mx-4 mt-1 mb-0 text-xs text-error-on-inverse">
+    <p id={`${id}-error`} className="mx-4 mt-1 mb-0 text-xs text-feature-error">
       {error}
     </p>
   ) : null;

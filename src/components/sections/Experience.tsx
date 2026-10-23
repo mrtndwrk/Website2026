@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Icon } from "@/components/m3/Icon";
 import { SectionHeader } from "./SectionHeader";
-import { experience } from "@/content/site";
+import { additionalExperience, experience } from "@/content/site";
 
 // Logos are picked up from src/assets/logos/<slug>.(svg|png|webp). A company
 // without a file shows its initials instead.
@@ -23,12 +23,12 @@ function initials(name: string) {
     .join("");
 }
 
-// How each logo sits in its tile. Logos with their own background color get a
-// matching tile; round logos fill the tile; the rest sit on white.
+// How each logo sits in its tile. CAD+T gets a tile in its own navy, Erste and
+// New Work bring their own shape and sit on the page, EBCONT sits on white.
 const logoTiles: Record<string, string> = {
   cadt: "bg-[#002c48] p-1",
-  "erste-digital": "bg-white",
-  "new-work": "bg-white p-1.5",
+  "erste-digital": "bg-transparent",
+  "new-work": "bg-transparent p-0.5",
   ebcont: "bg-white p-2.5 shadow-[inset_0_0_0_1px_var(--md-outline-variant)]",
 };
 
@@ -112,6 +112,22 @@ export function Experience() {
             );
           })}
         </div>
+
+        <h3 className="m-0 mt-10 mb-4 text-xl font-medium">Additional experience</h3>
+        <ul className="m-0 grid list-none gap-x-8 p-0 md:grid-cols-2">
+          {additionalExperience.map((job) => (
+            <li
+              key={`${job.title}-${job.period}`}
+              className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b border-outline-variant py-3.5"
+            >
+              <span>
+                <span className="font-medium">{job.title}</span>
+                <span className="text-on-surface-variant">, {job.organization}</span>
+              </span>
+              <span className="text-sm text-on-surface-variant tabular-nums">{job.period}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

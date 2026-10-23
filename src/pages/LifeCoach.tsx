@@ -103,14 +103,14 @@ export function LifeCoach() {
         </article>
 
         <section className="wrap pb-6">
-          <div className="grid items-center gap-6 rounded-[32px] bg-inverse-surface p-[clamp(28px,5vw,56px)] text-inverse-on-surface md:grid-cols-[1fr_auto] md:rounded-[48px]">
+          <div className="grid items-center gap-6 rounded-[32px] bg-feature p-[clamp(28px,5vw,56px)] text-on-feature md:grid-cols-[1fr_auto] md:rounded-[48px]">
             <div>
               <h2 className="m-0 mb-2 text-[clamp(28px,3.4vw,44px)] font-medium leading-tight tracking-[-0.025em]">
                 Want to see the NDA work?
               </h2>
               <p className="m-0 text-lg opacity-80">I walk through my B2B projects in a call.</p>
             </div>
-            <LinkButton href="/#contact" size="lg" className="!bg-inverse-primary !text-inverse-surface">
+            <LinkButton href="/#contact" size="lg" className="!bg-feature-accent !text-on-feature-accent">
               Get in touch
             </LinkButton>
           </div>

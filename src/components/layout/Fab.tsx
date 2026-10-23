@@ -9,7 +9,10 @@ export function Fab({ href = "#contact" }: { href?: string }) {
     const onScroll = () => {
       const contact = document.getElementById("contact");
       const contactVisible = contact ? contact.getBoundingClientRect().top < window.innerHeight : false;
-      setHidden(window.scrollY < 300 || contactVisible);
+      // Also step aside while the process carousel is pinned, so it doesn't cover the step dots.
+      const process = document.getElementById("process")?.getBoundingClientRect();
+      const processPinned = process ? process.top <= 80 && process.bottom >= window.innerHeight : false;
+      setHidden(window.scrollY < 300 || contactVisible || processPinned);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
