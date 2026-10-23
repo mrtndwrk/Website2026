@@ -27,8 +27,8 @@ export function Hero() {
   };
 
   return (
-    <section className="pb-18 pt-10" aria-labelledby="hero-title">
-      <div className="wrap grid items-center gap-10 md:grid-cols-[1.05fr_.95fr]">
+    <section className="fill-screen flex flex-col justify-center py-8 md:py-10 [@media(orientation:landscape)_and_(max-height:520px)]:py-4" aria-labelledby="hero-title">
+      <div className="wrap grid w-full items-center gap-8 md:grid-cols-[1.05fr_.95fr] md:gap-10 [@media(orientation:landscape)_and_(max-height:520px)]:grid-cols-[1fr_auto]">
         <div>
           <h1 id="hero-title" className="mb-6 text-[clamp(44px,6.4vw,88px)] font-medium leading-[1.02] tracking-[-0.035em]">
             Complex tools. Made clear.
@@ -47,7 +47,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative order-first aspect-square w-full max-w-[420px] justify-self-center md:order-none md:max-w-[560px] md:justify-self-end">
+        <div className="relative order-first aspect-square w-[min(100%,420px,max(140px,calc(100svh-550px)))] justify-self-center md:order-none [@media(orientation:landscape)_and_(max-height:520px)]:order-none [@media(orientation:landscape)_and_(max-height:520px)]:w-[calc(100svh-150px)] md:w-full md:max-w-[min(560px,calc(100svh-180px))] md:justify-self-end">
           {pieces.map((p) => (
             <button
               key={p.key}
