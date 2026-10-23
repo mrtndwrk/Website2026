@@ -12,7 +12,7 @@ export function Impact() {
         <div className="flex flex-col gap-2.5 rounded-[28px] bg-tertiary-container p-7 text-on-tertiary-container md:min-h-62">
           <span className="text-[clamp(56px,6vw,80px)] font-semibold leading-none tracking-[-0.04em] tabular-nums">95%</span>
           <WavyProgress value={95} label="95 percent" />
-          <p className="m-0 text-[17px]">of users configure joinery products in the web configurator without prior onboarding.</p>
+          <p className="m-0 text-[17px]">of users configure products in the web configurator without prior onboarding.</p>
           <small className="mt-auto text-sm opacity-80">CAD+T GmbH</small>
         </div>
         <div className="flex flex-col gap-2.5 rounded-[28px_28px_48px_28px] bg-surface-high p-7 md:min-h-62">

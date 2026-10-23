@@ -7,7 +7,8 @@ import portrait960 from "@/assets/img/portrait-960.webp";
 
 const focus: { icon: IconName; label: string }[] = [
   { icon: "devices", label: "Product design" },
-  { icon: "factory", label: "B2B SaaS" },
+  { icon: "cloud", label: "B2B SaaS" },
+  { icon: "account_balance", label: "Fintech" },
   { icon: "widgets", label: "Design systems" },
   { icon: "accessibility_new", label: "Accessibility" },
 ];
@@ -42,8 +43,8 @@ export function Hero() {
             Complex tools. Made clear.
           </h1>
           <p className="mb-7 max-w-[34em] text-[clamp(18px,1.6vw,22px)] leading-normal text-on-surface-variant">
-            I'm Martin, a UX/UI designer in Austria. I design B2B tools for manufacturing and joinery: configurators,
-            production cockpits and mobile ERP apps.
+            I'm Martin, a UX/UI designer in Austria. I design complex B2B software, with experience in fintech and B2B
+            SaaS.
           </p>
           <ul className="mb-8 flex flex-wrap gap-2" aria-label="Focus areas">
             {focus.map((f) => (

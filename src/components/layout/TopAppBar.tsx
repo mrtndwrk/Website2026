@@ -68,18 +68,6 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
         style={{ top: "env(safe-area-inset-top, 0px)" }}
       >
         <div className="wrap flex h-[72px] items-center gap-2">
-          <button
-            ref={menuButton}
-            type="button"
-            className="state press-morph inline-grid size-12 place-items-center rounded-3xl text-on-surface-variant md:hidden"
-            aria-label="Open navigation"
-            aria-expanded={drawerOpen}
-            aria-controls="nav-drawer"
-            onClick={() => setDrawerOpen(true)}
-          >
-            <Icon name="menu" />
-          </button>
-
           <a href={href("top")} className="mr-4 flex items-center gap-3 whitespace-nowrap text-xl font-medium no-underline">
             <Shape shape="cookie4" className="grid size-9 place-items-center bg-primary-container text-[15px] font-bold text-on-primary-container">
               MD
@@ -100,14 +88,39 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
                 {l.label}
               </a>
             ))}
+            <div className="mt-auto border-t border-outline-variant pt-3">
+              <button
+                type="button"
+                onClick={toggle}
+                role="switch"
+                aria-checked={theme === "dark"}
+                className="state flex h-14 w-full items-center gap-3 rounded-full px-4 text-left font-medium text-on-surface-variant"
+              >
+                <Icon name={theme === "dark" ? "dark_mode" : "light_mode"} />
+                <span className="flex-1">Dark theme</span>
+                <span
+                  aria-hidden="true"
+                  className={`relative inline-flex h-8 w-13 items-center rounded-full transition-colors duration-200 ${
+                    theme === "dark" ? "bg-primary" : "bg-surface-high shadow-[inset_0_0_0_2px_var(--md-outline)]"
+                  }`}
+                >
+                  <span
+                    className={`absolute rounded-full transition-all duration-300 ease-spring ${
+                      theme === "dark" ? "left-6 size-6 bg-on-primary" : "left-2 size-4 bg-outline"
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
           </nav>
 
           <span className="flex-1" />
 
+          {/* On wide screens the theme switch sits in the bar; on phones it lives at the bottom of the menu. */}
           <button
             type="button"
             onClick={toggle}
-            className="state press-morph inline-grid size-12 place-items-center rounded-3xl text-on-surface-variant"
+            className="state press-morph inline-grid size-12 place-items-center rounded-3xl text-on-surface-variant max-md:hidden"
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
           >
             <Icon name={theme === "dark" ? "light_mode" : "dark_mode"} />
@@ -115,6 +128,17 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
           <LinkButton href={href("contact")} className="max-md:hidden">
             Get in touch
           </LinkButton>
+          <button
+            ref={menuButton}
+            type="button"
+            className="state press-morph inline-grid size-12 place-items-center rounded-3xl text-on-surface-variant md:hidden"
+            aria-label="Open navigation"
+            aria-expanded={drawerOpen}
+            aria-controls="nav-drawer"
+            onClick={() => setDrawerOpen(true)}
+          >
+            <Icon name="menu" />
+          </button>
         </div>
       </header>
 
@@ -124,8 +148,12 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
           <nav
             id="nav-drawer"
             aria-label="Navigation"
-            className="fixed inset-y-0 left-0 z-50 flex w-[min(320px,86vw)] flex-col gap-1 rounded-r-2xl bg-surface-low py-4 pr-3 [animation:slide-in_.35s_var(--ease-emphasized)]"
-            style={{ paddingLeft: "max(12px, env(safe-area-inset-left, 0px))", paddingTop: "max(16px, env(safe-area-inset-top, 0px))" }}
+            className="fixed inset-y-0 right-0 z-50 flex w-[min(320px,86vw)] flex-col gap-1 rounded-l-2xl bg-surface-low pl-3 [animation:slide-in-right_.35s_var(--ease-emphasized)]"
+            style={{
+              paddingRight: "max(12px, env(safe-area-inset-right, 0px))",
+              paddingTop: "max(16px, env(safe-area-inset-top, 0px))",
+              paddingBottom: "max(16px, env(safe-area-inset-bottom, 0px))",
+            }}
           >
             <div className="flex items-center justify-between px-4 pb-2 pt-1">
               <span className="text-sm font-medium text-on-surface-variant">Martin Dworak</span>
@@ -147,6 +175,30 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
                 {l.label}
               </a>
             ))}
+            <div className="mt-auto border-t border-outline-variant pt-3">
+              <button
+                type="button"
+                onClick={toggle}
+                role="switch"
+                aria-checked={theme === "dark"}
+                className="state flex h-14 w-full items-center gap-3 rounded-full px-4 text-left font-medium text-on-surface-variant"
+              >
+                <Icon name={theme === "dark" ? "dark_mode" : "light_mode"} />
+                <span className="flex-1">Dark theme</span>
+                <span
+                  aria-hidden="true"
+                  className={`relative inline-flex h-8 w-13 items-center rounded-full transition-colors duration-200 ${
+                    theme === "dark" ? "bg-primary" : "bg-surface-high shadow-[inset_0_0_0_2px_var(--md-outline)]"
+                  }`}
+                >
+                  <span
+                    className={`absolute rounded-full transition-all duration-300 ease-spring ${
+                      theme === "dark" ? "left-6 size-6 bg-on-primary" : "left-2 size-4 bg-outline"
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
           </nav>
         </>
       )}

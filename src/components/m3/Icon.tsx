@@ -37,6 +37,10 @@ import i_mail from "@material-symbols/svg-400/rounded/mail.svg?raw";
 import i_open_in_new from "@material-symbols/svg-400/rounded/open_in_new.svg?raw";
 import i_format_quote_fill from "@material-symbols/svg-400/rounded/format_quote-fill.svg?raw";
 import i_forum from "@material-symbols/svg-400/rounded/forum.svg?raw";
+import i_account_balance from "@material-symbols/svg-400/rounded/account_balance.svg?raw";
+import i_cloud from "@material-symbols/svg-400/rounded/cloud.svg?raw";
+import i_chevron_left from "@material-symbols/svg-400/rounded/chevron_left.svg?raw";
+import i_chevron_right from "@material-symbols/svg-400/rounded/chevron_right.svg?raw";
 
 const icons = {
   "menu": i_menu,
@@ -76,6 +80,10 @@ const icons = {
   "open_in_new": i_open_in_new,
   "format_quote-fill": i_format_quote_fill,
   "forum": i_forum,
+  "account_balance": i_account_balance,
+  "cloud": i_cloud,
+  "chevron_left": i_chevron_left,
+  "chevron_right": i_chevron_right,
 };
 
 export type IconName = keyof typeof icons;

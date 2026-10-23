@@ -84,8 +84,8 @@ export const experience = [
   {
     title: "UX/UI Designer",
     organization: "CAD+T GmbH",
+    logo: "cadt",
     period: "Since 04/2025",
-    icon: "design_services",
     bullets: [
       "Led the design of a cross-platform B2B SaaS mobile app (iOS/Android), defining the core architecture and interaction patterns from scratch.",
       "Achieved an 80% reduction in customer support tickets by identifying pain points and optimizing the UX, significantly lowering operational costs.",
@@ -98,8 +98,8 @@ export const experience = [
   {
     title: "UX/UI Designer & Frontend Developer",
     organization: "EBCONT Communication GmbH",
+    logo: "ebcont",
     period: "10/2024 – 01/2025",
-    icon: "code",
     bullets: [
       "Created a low-fidelity component library from scratch in Figma to streamline design workflows",
       "Expanded and maintained a scalable design system in Figma for consistency across products",
@@ -112,8 +112,8 @@ export const experience = [
   {
     title: "UX Architect & Frontend Developer",
     organization: "Erste Digital GmbH",
+    logo: "erste-digital",
     period: "09/2023 – 08/2024",
-    icon: "account_tree",
     bullets: [
       "Improved a major internal tool by developing new features and enhancements in Angular",
       "Built reusable HTML/SASS components based on our Sketch design system",
@@ -126,8 +126,8 @@ export const experience = [
   {
     title: "Customer Support Engineer",
     organization: "New Work SE",
+    logo: "new-work",
     period: "11/2022 – 08/2023",
-    icon: "support_agent",
     bullets: [
       "Designed and Developed templates using HTML, CSS, and PHP for B2B SAAS clients",
       "Resolved diverse technical issues faced by customers with efficient problem-solving",
