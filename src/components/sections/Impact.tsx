@@ -18,7 +18,7 @@ function Count({ value, final }: { value: number; final: string }) {
 export function Impact() {
   const [ticketsRef, tickets] = useCountUp<HTMLDivElement>(-80);
   const [onboardingRef, onboarding] = useCountUp<HTMLDivElement>(95);
-  const [rolesRef, roles] = useCountUp<HTMLDivElement>(4, { duration: 1200 });
+  const [rolesRef, roles] = useCountUp<HTMLDivElement>(4, { duration: 3000 });
 
   return (
     <section aria-label="Impact" className="pb-18 pt-4">

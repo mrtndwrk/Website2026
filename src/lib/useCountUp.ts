@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
  * works too (from 0 to a negative target). With reduced motion the final
  * value shows immediately.
  */
-export function useCountUp<T extends Element>(to: number, { from = 0, duration = 1600 } = {}) {
+export function useCountUp<T extends Element>(to: number, { from = 0, duration = 4000 } = {}) {
   const ref = useRef<T>(null);
   const [value, setValue] = useState(from);
 
@@ -24,7 +24,7 @@ export function useCountUp<T extends Element>(to: number, { from = 0, duration =
         const start = performance.now();
         const tick = (now: number) => {
           const t = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - t, 3); // ease-out: fast at first, settling at the end
+          const eased = 1 - Math.pow(1 - t, 2); // gentle ease-out: a steady climb that settles at the end
           setValue(from + (to - from) * eased);
           if (t < 1) frame = requestAnimationFrame(tick);
         };
