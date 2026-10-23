@@ -237,10 +237,14 @@ body {
   }
 
   /* Expressive shapes morph between clip-path polygons */
+  /* Tailwind v4's rotate and scale utilities set the individual `rotate` and
+     `scale` properties, not `transform`, so those are listed explicitly. */
   .m3-shape {
     transition:
       clip-path 0.7s var(--ease-spring),
-      transform 0.7s var(--ease-spring);
+      transform 0.7s var(--ease-spring),
+      rotate 0.7s var(--ease-spring),
+      scale 0.7s var(--ease-spring);
   }
 
   /* Pressed buttons tighten their corners */

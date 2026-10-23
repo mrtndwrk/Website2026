@@ -227,7 +227,7 @@ export function Process() {
                   onClick={() => {
                     if (!isActive) goTo(i);
                   }}
-                  className={`flex h-[clamp(260px,calc(100svh-390px),440px)] w-[min(78vw,400px)] shrink-0 flex-col justify-between rounded-[28px] p-7 transition-[border-radius,transform] duration-500 ease-spring select-none max-sm:snap-start ${tones[i].card} ${
+                  className={`flex h-[clamp(260px,calc(100svh-390px),440px)] w-[min(78vw,400px)] shrink-0 flex-col justify-between rounded-[28px] p-7 transition-[border-radius,transform,scale] duration-500 ease-spring select-none max-sm:snap-start ${tones[i].card} ${
                     isActive ? "rounded-[44px]" : "cursor-pointer md:scale-[.97]"
                   }`}
                 >
