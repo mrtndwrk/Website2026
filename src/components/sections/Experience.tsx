@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Icon } from "@/components/m3/Icon";
 import { SectionHeader } from "./SectionHeader";
-import { additionalExperience, experience } from "@/content/site";
+import { experience } from "@/content/site";
 
 // Logos are picked up from src/assets/logos/<slug>.(svg|png|webp). A company
 // without a file shows its initials instead.
@@ -84,10 +84,16 @@ export function Experience() {
                 >
                   <CompanyLogo slug={job.logo} name={job.organization} open={isOpen} />
                   <span>
-                    <span className="block text-lg font-medium">{job.title}</span>
-                    <span className="block text-sm text-on-surface-variant">
-                      {job.organization}, {job.period}
+                    <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <span className="text-lg font-medium">{job.title}</span>
+                      {"current" in job && job.current && (
+                        <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-tertiary-container px-2.5 text-xs font-medium text-on-tertiary-container">
+                          <span className="size-1.5 rounded-full bg-tertiary" aria-hidden="true" />
+                          Current
+                        </span>
+                      )}
                     </span>
+                    <span className="block text-sm text-on-surface-variant">{job.organization}</span>
                   </span>
                   <Icon
                     name="keyboard_arrow_down"
@@ -112,22 +118,6 @@ export function Experience() {
             );
           })}
         </div>
-
-        <h3 className="m-0 mt-10 mb-4 text-xl font-medium">Additional experience</h3>
-        <ul className="m-0 grid list-none gap-x-8 p-0 md:grid-cols-2">
-          {additionalExperience.map((job) => (
-            <li
-              key={`${job.title}-${job.period}`}
-              className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b border-outline-variant py-3.5"
-            >
-              <span>
-                <span className="font-medium">{job.title}</span>
-                <span className="text-on-surface-variant">, {job.organization}</span>
-              </span>
-              <span className="text-sm text-on-surface-variant tabular-nums">{job.period}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

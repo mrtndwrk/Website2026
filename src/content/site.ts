@@ -85,7 +85,7 @@ export const experience = [
     title: "UX/UI Designer",
     organization: "CAD+T GmbH",
     logo: "cadt",
-    period: "Since 04/2025",
+    current: true,
     bullets: [
       "Planned and hosted design, requirement-engineering, and discovery workshops with clients and internal stakeholders, aligning product vision and translating insights into actionable design requirements.",
       "Built an AI-powered pipeline that automatically converts incoming prototype requests into interactive, high-fidelity prototypes, cutting prototype turnaround time by 50%.",
@@ -101,7 +101,6 @@ export const experience = [
     title: "UX/UI Designer & Frontend Developer",
     organization: "EBCONT Communication GmbH",
     logo: "ebcont",
-    period: "10/2024 – 01/2025",
     bullets: [
       "Built a low-fidelity component library from scratch in Figma.",
       "Expanded and maintained a scalable design system in Figma for consistency across products.",
@@ -115,7 +114,6 @@ export const experience = [
     title: "UX Architect & Frontend Developer",
     organization: "Erste Digital GmbH",
     logo: "erste-digital",
-    period: "09/2023 – 08/2024",
     bullets: [
       "Extended a major internal Angular application with new features.",
       "Built reusable HTML/SASS components based on our Sketch design system.",
@@ -129,7 +127,6 @@ export const experience = [
     title: "Customer Support Engineer",
     organization: "New Work SE",
     logo: "new-work",
-    period: "11/2022 – 08/2023",
     bullets: [
       "Designed and developed templates using HTML, CSS, and PHP for B2B SaaS clients.",
       "Diagnosed and resolved technical issues for B2B SaaS clients, cutting resolution times.",
@@ -137,15 +134,6 @@ export const experience = [
   },
 ] as const;
 
-// "Additional Experience" from the CV.
-export const additionalExperience = [
-  { title: "IT Administrator", organization: "Heiss & Süss GmbH", period: "08/2022 – 10/2022" },
-  { title: "Sales Worker", organization: "BILLA AG", period: "09/2020 – 07/2022" },
-  { title: "Service Consultant", organization: "Oberbank AG", period: "06/2019 – 09/2020" },
-  { title: "Shop Consultant (Business & Private)", organization: "Fairconnect GmbH", period: "02/2019 – 05/2019" },
-  { title: "Shop Consultant (Business & Private)", organization: "A1 Telekom Austria AG", period: "09/2017 – 10/2018" },
-  { title: "Apprenticeship Salesman (Telecommunication)", organization: "A1 Telekom Austria AG", period: "09/2014 – 08/2017" },
-];
 
 export const lifeCoachCaseStudy = [
   {
