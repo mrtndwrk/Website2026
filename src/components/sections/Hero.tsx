@@ -1,17 +1,8 @@
 import { useState } from "react";
-import { Icon, type IconName } from "@/components/m3/Icon";
 import { LinkButton } from "@/components/m3/Button";
 import { shapes, shapeCycle, type ShapeName } from "@/lib/shapes";
 import portrait480 from "@/assets/img/portrait-480.webp";
 import portrait960 from "@/assets/img/portrait-960.webp";
-
-const focus: { icon: IconName; label: string }[] = [
-  { icon: "devices", label: "Product design" },
-  { icon: "cloud", label: "B2B SaaS" },
-  { icon: "account_balance", label: "Fintech" },
-  { icon: "widgets", label: "Design systems" },
-  { icon: "accessibility_new", label: "Accessibility" },
-];
 
 type Piece = { key: string; shape: ShapeName; className: string };
 
@@ -42,21 +33,10 @@ export function Hero() {
           <h1 id="hero-title" className="mb-6 text-[clamp(44px,6.4vw,88px)] font-medium leading-[1.02] tracking-[-0.035em]">
             Complex tools. Made clear.
           </h1>
-          <p className="mb-7 max-w-[34em] text-[clamp(18px,1.6vw,22px)] leading-normal text-on-surface-variant">
-            I'm Martin, a UX/UI designer in Austria. I design complex B2B software, with experience in fintech and B2B
-            SaaS.
+          <p className="mb-8 max-w-[34em] text-[clamp(18px,1.6vw,22px)] leading-normal text-on-surface-variant">
+            I'm Martin, a UX/UI designer in Austria. I craft digital experiences that are beautiful, intuitive, and drive
+            measurable results.
           </p>
-          <ul className="mb-8 flex flex-wrap gap-2" aria-label="Focus areas">
-            {focus.map((f) => (
-              <li
-                key={f.label}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg pl-2.5 pr-3.5 text-sm font-medium text-on-surface-variant shadow-[inset_0_0_0_1px_var(--md-outline-variant)]"
-              >
-                <Icon name={f.icon} size={18} className="text-primary" />
-                {f.label}
-              </li>
-            ))}
-          </ul>
           <div className="flex flex-wrap gap-3">
             <LinkButton href="#work" size="lg" icon="arrow_downward">
               See my work

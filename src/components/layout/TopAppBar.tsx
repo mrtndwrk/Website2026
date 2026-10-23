@@ -88,30 +88,6 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
                 {l.label}
               </a>
             ))}
-            <div className="mt-auto border-t border-outline-variant pt-3">
-              <button
-                type="button"
-                onClick={toggle}
-                role="switch"
-                aria-checked={theme === "dark"}
-                className="state flex h-14 w-full items-center gap-3 rounded-full px-4 text-left font-medium text-on-surface-variant"
-              >
-                <Icon name={theme === "dark" ? "dark_mode" : "light_mode"} />
-                <span className="flex-1">Dark theme</span>
-                <span
-                  aria-hidden="true"
-                  className={`relative inline-flex h-8 w-13 items-center rounded-full transition-colors duration-200 ${
-                    theme === "dark" ? "bg-primary" : "bg-surface-high shadow-[inset_0_0_0_2px_var(--md-outline)]"
-                  }`}
-                >
-                  <span
-                    className={`absolute rounded-full transition-all duration-300 ease-spring ${
-                      theme === "dark" ? "left-6 size-6 bg-on-primary" : "left-2 size-4 bg-outline"
-                    }`}
-                  />
-                </span>
-              </button>
-            </div>
           </nav>
 
           <span className="flex-1" />

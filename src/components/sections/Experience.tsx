@@ -63,7 +63,7 @@ export function Experience() {
             return (
               <div
                 key={job.organization}
-                className={`rounded-[28px] transition-colors duration-300 ${isOpen ? "bg-surface-container" : "bg-surface-low shadow-[inset_0_0_0_1px_var(--md-outline-variant)]"}`}
+                className={`rounded-[28px] transition-colors duration-300 ${isOpen ? "bg-surface-high" : "bg-surface-container"}`}
               >
                 <button
                   type="button"
@@ -92,7 +92,7 @@ export function Experience() {
                   className={`grid transition-[grid-template-rows] duration-400 ease-emphasized ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                 >
                   <div className="overflow-hidden" aria-hidden={!isOpen}>
-                    <ul className="m-0 grid list-disc gap-2 pb-6 pl-10 pr-6 text-on-surface-variant marker:text-primary sm:pl-[100px]">
+                    <ul className="m-0 grid list-disc gap-2 pb-7 pl-10 pr-6 pt-3 sm:pt-4 text-on-surface-variant marker:text-primary sm:pl-[100px]">
                       {job.bullets.map((b) => (
                         <li key={b}>{b}</li>
                       ))}

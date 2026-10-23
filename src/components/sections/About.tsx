@@ -1,6 +1,14 @@
 import { Icon, type IconName } from "@/components/m3/Icon";
 import { SectionHeader } from "./SectionHeader";
 
+const focusAreas: { icon: IconName; label: string }[] = [
+  { icon: "devices", label: "Product design" },
+  { icon: "cloud", label: "B2B SaaS" },
+  { icon: "account_balance", label: "Fintech" },
+  { icon: "widgets", label: "Design systems" },
+  { icon: "accessibility_new", label: "Accessibility" },
+];
+
 const facts: { icon: IconName; title: string; detail: string; tone: string; iconTone: string }[] = [
   {
     icon: "school",
@@ -41,6 +49,18 @@ export function About() {
               development. When I'm not designing, you'll find me in the gym, exploring new design trends, or tinkering
               with experimental side projects and creative coding.
             </p>
+            <h3 className="m-0 mt-8 mb-3 text-base font-medium">What I focus on</h3>
+            <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+              {focusAreas.map((f) => (
+                <li
+                  key={f.label}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-surface pl-2.5 pr-3.5 text-sm font-medium text-on-surface-variant shadow-[inset_0_0_0_1px_var(--md-outline-variant)]"
+                >
+                  <Icon name={f.icon} size={18} className="text-primary" />
+                  {f.label}
+                </li>
+              ))}
+            </ul>
           </div>
           <ul className="m-0 grid list-none gap-4 p-0">
             {facts.map((f) => (
