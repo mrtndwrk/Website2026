@@ -6,7 +6,10 @@ import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
 import { useState } from "react";
 import { toast } from "sonner@2.0.3";
-import { publicAnonKey } from "../utils/supabase/info";
+
+// Web3Forms public access key (safe to expose; it only allows sending to the
+// email it was created for). Get one at https://web3forms.com
+const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
 
 export function Footer() {
   const [formData, setFormData] = useState({
@@ -15,6 +18,7 @@ export function Footer() {
     email: "",
     message: "",
   });
+  const [botcheck, setBotcheck] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (
@@ -50,28 +54,29 @@ export function Footer() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(
-        "https://daszszjdxextknexrapo.supabase.co/functions/v1/make-server-0428df57/contact",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${publicAnonKey}`,
-            apikey: publicAnonKey,
-          },
-          body: JSON.stringify(formData),
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
         },
-      );
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Contact Form Submission from ${formData.name}`,
+          from_name: "Portfolio Contact",
+          botcheck,
+          ...formData,
+        }),
+      });
 
-      if (!response.ok) {
-        const data = await response.json();
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
         console.error("Form submission error:", data);
-        toast.error(data.error || "Failed to send message. Please try again.");
+        toast.error(data.message || "Failed to send message. Please try again.");
         return;
       }
 
-      const data = await response.json();
-      console.log("Form submitted successfully:", data);
       toast.success("Message sent successfully! I'll get back to you soon.");
       setFormData({
         name: "",
@@ -131,6 +136,17 @@ export function Footer() {
             onSubmit={handleSubmit}
             className="bg-gradient-to-br from-gray-900/70 to-gray-800/40 backdrop-blur-sm border border-gray-800 rounded-2xl p-8"
           >
+            {/* Honeypot field for spam bots, hidden from real users */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              checked={botcheck}
+              onChange={(e) => setBotcheck(e.target.checked)}
+              className="hidden"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
               <div className="space-y-2">
                 <Label htmlFor="name" className="text-gray-300">
