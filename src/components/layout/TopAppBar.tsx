@@ -1,8 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/m3/Icon";
 import { LinkButton } from "@/components/m3/Button";
 import { Shape } from "@/components/m3/Shape";
+import { ScrollProgress } from "./ScrollProgress";
 import { useTheme } from "@/lib/theme";
+
+// The color engine is sizable, so the picker (and the engine) load on first use.
+const ColorChooser = lazy(() => import("@/components/m3/ColorChooser"));
+
+function ColorChooserSlot() {
+  return (
+    <Suspense fallback={<div className="h-11" aria-hidden="true" />}>
+      <ColorChooser />
+    </Suspense>
+  );
+}
 
 const links: { id: string; label: string; icon: IconName }[] = [
   { id: "top", label: "Home", icon: "home" },
@@ -64,9 +76,10 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
   return (
     <>
       <header
-        className={`sticky z-40 transition-colors duration-200 ${scrolled ? "bg-surface-container" : "bg-surface"}`}
+        className={`sticky z-40 transition-colors duration-200 [view-transition-name:app-bar] ${scrolled ? "bg-surface-container" : "bg-surface"}`}
         style={{ top: "env(safe-area-inset-top, 0px)" }}
       >
+        <ScrollProgress />
         <div className="wrap flex h-[72px] items-center gap-2">
           <a href={href("top")} className="mr-4 flex items-center gap-3 whitespace-nowrap text-xl font-medium no-underline">
             <Shape shape="cookie4" className="grid size-9 place-items-center bg-primary-container text-[15px] font-bold text-on-primary-container">
@@ -92,6 +105,7 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
 
           <span className="flex-1" />
 
+          <ColorMenu />
           {/* On wide screens the theme switch sits in the bar; on phones it lives at the bottom of the menu. */}
           <button
             type="button"
@@ -151,7 +165,11 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
                 {l.label}
               </a>
             ))}
-            <div className="mt-auto border-t border-outline-variant pt-3">
+            <div className="mt-auto border-t border-outline-variant px-4 pt-4 pb-2">
+              <p className="m-0 mb-3 text-sm font-medium text-on-surface-variant">Make it yours</p>
+              <ColorChooserSlot />
+            </div>
+            <div className="border-t border-outline-variant pt-3">
               <button
                 type="button"
                 onClick={toggle}
@@ -179,5 +197,61 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
         </>
       )}
     </>
+  );
+}
+
+/** "Make it yours" popover with the color chooser, for wide screens. */
+function ColorMenu() {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={root} className="relative max-md:hidden">
+      <button
+        ref={button}
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="color-menu"
+        aria-label="Change the site's colors"
+        className={`state press-morph inline-grid size-12 place-items-center rounded-3xl ${open ? "bg-secondary-container text-on-secondary-container" : "text-on-surface-variant"}`}
+      >
+        <Icon name="palette" />
+      </button>
+      {open && (
+        <div
+          id="color-menu"
+          role="dialog"
+          aria-label="Make it yours"
+          className="absolute right-0 top-[calc(100%+8px)] z-50 w-[340px] origin-top-right rounded-[28px] bg-surface-container p-5 shadow-[0_8px_24px_rgb(0_0_0/0.18)] [animation:menu-in_.35s_var(--ease-spring)]"
+        >
+          <p className="m-0 text-lg font-medium">Make it yours</p>
+          <p className="mt-1 mb-4 text-sm text-on-surface-variant">
+            Pick a color and the whole site re-themes itself, the way Material You does on Android.
+          </p>
+          <ColorChooserSlot />
+        </div>
+      )}
+    </div>
   );
 }

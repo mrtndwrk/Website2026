@@ -2,6 +2,7 @@ import { TopAppBar } from "@/components/layout/TopAppBar";
 import { Footer } from "@/components/layout/Footer";
 import { Icon } from "@/components/m3/Icon";
 import { LinkButton } from "@/components/m3/Button";
+import { CompareSlider } from "@/components/m3/CompareSlider";
 import { LIFE_COACH_URL, lifeCoachCaseStudy } from "@/content/site";
 import home960 from "@/assets/img/life-coach-home-960.webp";
 import home1600 from "@/assets/img/life-coach-home-1600.webp";
@@ -56,7 +57,7 @@ export function LifeCoach() {
               alt="Homepage of the finished life coach website"
               width={1600}
               height={891}
-              className="block h-auto w-full rounded-[20px]"
+              className="block h-auto w-full rounded-[20px] [view-transition-name:life-coach-shot]"
             />
           </figure>
         </div>
@@ -72,19 +73,20 @@ export function LifeCoach() {
             <div className="grid gap-8">
               <p className="m-0 max-w-[62ch] text-lg leading-relaxed text-on-surface-variant">{journey.body}</p>
               <figure className="m-0">
-                <div className="overflow-hidden rounded-[28px] bg-surface-container p-3">
-                  <img
-                    src={wire1600}
-                    srcSet={`${wire960} 960w, ${wire1600} 1600w, ${wire2400} 2400w`}
-                    sizes="(min-width: 900px) 800px, 100vw"
-                    alt="Low-fidelity wireframe of the homepage, with navigation, a name banner and placeholders"
-                    width={1600}
-                    height={791}
-                    loading="lazy"
-                    className="block h-auto w-full rounded-[18px]"
+                <div className="rounded-[28px] bg-surface-container p-3">
+                  <CompareSlider
+                    label="Compare the homepage wireframe with the finished homepage"
+                    before={{ src: wire1600, srcSet: `${wire960} 960w, ${wire1600} 1600w, ${wire2400} 2400w`, label: "Wireframe" }}
+                    after={{ src: home1600, srcSet: `${home960} 960w, ${home1600} 1600w, ${home2048} 2048w`, label: "Final website" }}
                   />
                 </div>
-                <figcaption className="mt-3 px-2 text-sm text-on-surface-variant">Homepage wireframe</figcaption>
+                <figcaption className="mt-3 px-2 text-sm text-on-surface-variant">
+                  Drag to compare the homepage wireframe with the finished website.
+                  <span className="sr-only">
+                    The wireframe shows the navigation, a name banner and placeholder blocks; the finished homepage keeps the
+                    same structure with the logo, a quote banner and service cards.
+                  </span>
+                </figcaption>
               </figure>
             </div>
           </section>

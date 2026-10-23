@@ -71,7 +71,7 @@ export function About() {
                 </span>
                 <span>
                   <span className="block text-[17px] font-medium">{f.title}</span>
-                  <span className="block text-[15px] opacity-80">{f.detail}</span>
+                  <span className="block text-[15px]">{f.detail}</span>
                 </span>
               </li>
             ))}

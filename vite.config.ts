@@ -4,7 +4,17 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      // Vite rewrites the entry <script> and drops `blocking="render"`; add it back so the
+      // first frame already shows the page (needed for cross-page view transitions).
+      name: "render-blocking-entry",
+      enforce: "post",
+      transformIndexHtml: (html) => html.replace(/<script type="module" crossorigin/g, '<script type="module" blocking="render" crossorigin'),
+    },
+  ],
   base: "/",
   resolve: {
     alias: {

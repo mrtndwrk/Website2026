@@ -231,7 +231,7 @@ export function Process() {
                     isActive ? "rounded-[44px]" : "cursor-pointer md:scale-[.97]"
                   }`}
                 >
-                  <span className="text-sm font-medium opacity-80">
+                  <span className="text-sm font-medium">
                     Step {i + 1} of {count}
                   </span>
                   <span
@@ -242,7 +242,7 @@ export function Process() {
                   </span>
                   <span>
                     <span className="block text-[32px] font-medium leading-tight tracking-[-0.02em]">{step.title}</span>
-                    <span className="mt-1.5 block text-[17px] opacity-85">{step.description}</span>
+                    <span className="mt-1.5 block text-[17px]">{step.description}</span>
                   </span>
                 </li>
               );
