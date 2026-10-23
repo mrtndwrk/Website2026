@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@import "@fontsource-variable/google-sans-flex/index.css";
+
+/* Material 3 color roles. Light values on :root, dark values for the system
+   setting and for an explicit choice via [data-theme]. */
+:root {
+  --md-primary: #0b57d0;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d3e3fd;
+  --md-on-primary-container: #041e49;
+  --md-secondary-container: #c2e7ff;
+  --md-on-secondary-container: #001d35;
+  --md-tertiary: #146c2e;
+  --md-tertiary-container: #c4eed0;
+  --md-on-tertiary-container: #072711;
+  --md-pink-container: #ffd8e4;
+  --md-on-pink-container: #3e001d;
+  --md-amber-container: #ffdf99;
+  --md-on-amber-container: #261a00;
+  --md-surface: #ffffff;
+  --md-surface-low: #f8fafd;
+  --md-surface-container: #f0f4f9;
+  --md-surface-high: #e9eef6;
+  --md-on-surface: #1f1f1f;
+  --md-on-surface-variant: #444746;
+  --md-outline: #747775;
+  --md-outline-variant: #c4c7c5;
+  --md-inverse-surface: #303030;
+  --md-inverse-on-surface: #f2f2f2;
+  --md-inverse-primary: #a8c7fa;
+  --md-error: #b3261e;
+  --md-error-on-inverse: #f2b8b5;
+  --md-scrim: rgb(0 0 0 / 0.32);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --md-primary: #a8c7fa;
+    --md-on-primary: #062e6f;
+    --md-primary-container: #0842a0;
+    --md-on-primary-container: #d3e3fd;
+    --md-secondary-container: #004a77;
+    --md-on-secondary-container: #c2e7ff;
+    --md-tertiary: #6dd58c;
+    --md-tertiary-container: #0f5223;
+    --md-on-tertiary-container: #c4eed0;
+    --md-pink-container: #633b48;
+    --md-on-pink-container: #ffd8e4;
+    --md-amber-container: #5b4300;
+    --md-on-amber-container: #ffdf99;
+    --md-surface: #131314;
+    --md-surface-low: #1b1b1c;
+    --md-surface-container: #1e1f20;
+    --md-surface-high: #282a2c;
+    --md-on-surface: #e3e3e3;
+    --md-on-surface-variant: #c4c7c5;
+    --md-outline: #8e918f;
+    --md-outline-variant: #444746;
+    --md-inverse-surface: #e3e3e3;
+    --md-inverse-on-surface: #303030;
+    --md-inverse-primary: #0b57d0;
+    --md-error: #f2b8b5;
+    --md-error-on-inverse: #b3261e;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --md-primary: #a8c7fa;
+  --md-on-primary: #062e6f;
+  --md-primary-container: #0842a0;
+  --md-on-primary-container: #d3e3fd;
+  --md-secondary-container: #004a77;
+  --md-on-secondary-container: #c2e7ff;
+  --md-tertiary: #6dd58c;
+  --md-tertiary-container: #0f5223;
+  --md-on-tertiary-container: #c4eed0;
+  --md-pink-container: #633b48;
+  --md-on-pink-container: #ffd8e4;
+  --md-amber-container: #5b4300;
+  --md-on-amber-container: #ffdf99;
+  --md-surface: #131314;
+  --md-surface-low: #1b1b1c;
+  --md-surface-container: #1e1f20;
+  --md-surface-high: #282a2c;
+  --md-on-surface: #e3e3e3;
+  --md-on-surface-variant: #c4c7c5;
+  --md-outline: #8e918f;
+  --md-outline-variant: #444746;
+  --md-inverse-surface: #e3e3e3;
+  --md-inverse-on-surface: #303030;
+  --md-inverse-primary: #0b57d0;
+  --md-error: #f2b8b5;
+  --md-error-on-inverse: #b3261e;
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: "Google Sans Flex Variable", "Google Sans", Roboto, Arial, sans-serif;
+
+  --color-primary: var(--md-primary);
+  --color-on-primary: var(--md-on-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+  --color-tertiary: var(--md-tertiary);
+  --color-tertiary-container: var(--md-tertiary-container);
+  --color-on-tertiary-container: var(--md-on-tertiary-container);
+  --color-pink-container: var(--md-pink-container);
+  --color-on-pink-container: var(--md-on-pink-container);
+  --color-amber-container: var(--md-amber-container);
+  --color-on-amber-container: var(--md-on-amber-container);
+  --color-surface: var(--md-surface);
+  --color-surface-low: var(--md-surface-low);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-high: var(--md-surface-high);
+  --color-on-surface: var(--md-on-surface);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+  --color-inverse-surface: var(--md-inverse-surface);
+  --color-inverse-on-surface: var(--md-inverse-on-surface);
+  --color-inverse-primary: var(--md-inverse-primary);
+  --color-error: var(--md-error);
+  --color-error-on-inverse: var(--md-error-on-inverse);
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  --breakpoint-md: 900px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    margin: 0;
+    background: var(--md-surface);
+    color: var(--md-on-surface);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--md-primary);
+    outline-offset: 2px;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  /* Page gutter that also clears notches */
+  .wrap {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+  @media (max-width: 600px) {
+    .wrap {
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+  }
+
+  /* State layer: hover and press tint in the element's own text color */
+  .state {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .state::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .state:hover::after {
+    opacity: 0.08;
+  }
+  .state:active::after {
+    opacity: 0.12;
+  }
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.16;
+    transform: scale(0);
+    animation: ripple 0.55s var(--ease-emphasized) forwards;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Expressive shapes morph between clip-path polygons */
+  .m3-shape {
+    transition:
+      clip-path 0.7s var(--ease-spring),
+      transform 0.7s var(--ease-spring);
+  }
+
+  /* Pressed buttons tighten their corners */
+  .press-morph {
+    transition: border-radius 0.35s var(--ease-spring);
+  }
+  .press-morph:active {
+    border-radius: 12px;
+  }
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translate(-50%, 30px);
+    opacity: 0;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

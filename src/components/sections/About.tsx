@@ -1,0 +1,62 @@
+import { Icon, type IconName } from "@/components/m3/Icon";
+import { SectionHeader } from "./SectionHeader";
+
+const facts: { icon: IconName; title: string; detail: string; tone: string; iconTone: string }[] = [
+  {
+    icon: "school",
+    title: "BSc Software Engineering",
+    detail: "University of Applied Sciences Burgenland",
+    tone: "bg-tertiary-container text-on-tertiary-container",
+    iconTone: "text-tertiary",
+  },
+  {
+    icon: "location_on",
+    title: "Based in Austria",
+    detail: "Working in German and English",
+    tone: "bg-secondary-container text-on-secondary-container",
+    iconTone: "text-primary",
+  },
+  {
+    icon: "design_services",
+    title: "Figma, Sketch, HTML, CSS, Angular",
+    detail: "I design with the build in mind",
+    tone: "bg-pink-container text-on-pink-container",
+    iconTone: "text-on-pink-container",
+  },
+];
+
+export function About() {
+  return (
+    <section id="about" aria-labelledby="about-title" className="pb-18">
+      <div className="wrap">
+        <SectionHeader id="about-title" title="About me" />
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="rounded-[28px] bg-surface-container p-8">
+            <p className="m-0 mb-4 max-w-[34em] text-xl leading-relaxed">
+              I started in customer support, moved into frontend development and now design the kind of tools I used to
+              troubleshoot.
+            </p>
+            <p className="m-0 max-w-[34em] text-[17px] leading-relaxed text-on-surface-variant">
+              My background in software engineering gives me a unique perspective on the intersection of design and
+              development. When I'm not designing, you'll find me in the gym, exploring new design trends, or tinkering
+              with experimental side projects and creative coding.
+            </p>
+          </div>
+          <ul className="m-0 grid list-none gap-4 p-0">
+            {facts.map((f) => (
+              <li key={f.title} className={`grid grid-cols-[48px_minmax(0,1fr)] items-center gap-4 rounded-[28px] p-6 ${f.tone}`}>
+                <span className={`grid size-12 place-items-center rounded-full bg-surface ${f.iconTone}`}>
+                  <Icon name={f.icon} />
+                </span>
+                <span>
+                  <span className="block text-[17px] font-medium">{f.title}</span>
+                  <span className="block text-[15px] opacity-80">{f.detail}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}

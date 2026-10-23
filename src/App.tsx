@@ -1,25 +1,38 @@
-import { HeroSection } from './components/HeroSection';
-import { SocialProof } from './components/SocialProof';
-import { SelectedWork } from './components/SelectedWork';
-import { ProcessSection } from './components/ProcessSection';
-import { AboutSection } from './components/AboutSection';
-import { ExperienceTimeline } from './components/ExperienceTimeline';
-import { Footer } from './components/Footer';
-import { Navbar } from './components/Navbar';
-import { Toaster } from './components/ui/sonner';
+import { TopAppBar } from "@/components/layout/TopAppBar";
+import { Footer } from "@/components/layout/Footer";
+import { Fab } from "@/components/layout/Fab";
+import { Hero } from "@/components/sections/Hero";
+import { Impact } from "@/components/sections/Impact";
+import { Work } from "@/components/sections/Work";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { Process } from "@/components/sections/Process";
+import { Experience } from "@/components/sections/Experience";
+import { About } from "@/components/sections/About";
+import { Contact } from "@/components/sections/Contact";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#050505] overflow-x-hidden">
-      <Navbar />
-      <HeroSection />
-      <SocialProof />
-      <SelectedWork />
-      <ProcessSection />
-      <AboutSection />
-      <ExperienceTimeline />
+    <>
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-full bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
+      <TopAppBar />
+      <main id="main">
+        <div id="top" />
+        <Hero />
+        <Impact />
+        <Work />
+        <Testimonials />
+        <Process />
+        <Experience />
+        <About />
+        <Contact />
+      </main>
       <Footer />
-      <Toaster position="top-right" theme="dark" />
-    </div>
+      <Fab />
+    </>
   );
 }
