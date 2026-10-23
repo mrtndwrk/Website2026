@@ -1,5 +1,6 @@
 import { Icon, type IconName } from "@/components/m3/Icon";
 import { SectionHeader } from "./SectionHeader";
+import { developmentSkills, tools } from "@/content/site";
 
 const focusAreas: { icon: IconName; label: string }[] = [
   { icon: "devices", label: "Product design" },
@@ -20,18 +21,21 @@ const facts: { icon: IconName; title: string; detail: string; tone: string; icon
   {
     icon: "location_on",
     title: "Based in Austria",
-    detail: "Working in German and English",
+    detail: "German (native), English (C1)",
     tone: "bg-secondary-container text-on-secondary-container",
     iconTone: "text-primary",
   },
-  {
-    icon: "design_services",
-    title: "Figma, Sketch, HTML, CSS, Angular",
-    detail: "I design with the build in mind",
-    tone: "bg-pink-container text-on-pink-container",
-    iconTone: "text-on-pink-container",
-  },
 ];
+
+const toolTones = [
+  "bg-primary-container text-on-primary-container",
+  "bg-pink-container text-on-pink-container",
+  "bg-amber-container text-on-amber-container",
+  "bg-tertiary-container text-on-tertiary-container",
+];
+
+const chip =
+  "inline-flex h-8 items-center gap-1.5 rounded-lg bg-surface px-3 text-sm font-medium text-on-surface-variant shadow-[inset_0_0_0_1px_var(--md-outline-variant)]";
 
 export function About() {
   return (
@@ -52,17 +56,14 @@ export function About() {
             <h3 className="m-0 mt-8 mb-3 text-base font-medium">What I focus on</h3>
             <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
               {focusAreas.map((f) => (
-                <li
-                  key={f.label}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-surface pl-2.5 pr-3.5 text-sm font-medium text-on-surface-variant shadow-[inset_0_0_0_1px_var(--md-outline-variant)]"
-                >
+                <li key={f.label} className={`${chip} pl-2.5 pr-3.5`}>
                   <Icon name={f.icon} size={18} className="text-primary" />
                   {f.label}
                 </li>
               ))}
             </ul>
           </div>
-          <ul className="m-0 grid list-none gap-4 p-0">
+          <ul className="m-0 grid list-none gap-4 p-0 md:grid-rows-2">
             {facts.map((f) => (
               <li key={f.title} className={`grid grid-cols-[48px_minmax(0,1fr)] items-center gap-4 rounded-[28px] p-6 ${f.tone}`}>
                 <span className={`grid size-12 place-items-center rounded-full bg-surface ${f.iconTone}`}>
@@ -72,6 +73,35 @@ export function About() {
                   <span className="block text-[17px] font-medium">{f.title}</span>
                   <span className="block text-[15px] opacity-80">{f.detail}</span>
                 </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <h3 className="m-0 mt-12 mb-4 text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.015em]">Tools I use, and what for</h3>
+        <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {tools.map((t, i) => (
+            <li key={t.name} className={`flex flex-col gap-4 rounded-[28px] p-6 ${toolTones[i % toolTones.length]}`}>
+              <span className="text-[22px] font-medium leading-tight">{t.name}</span>
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label={`What I use ${t.name} for`}>
+                {t.uses.map((u) => (
+                  <li key={u} className={chip}>
+                    {u}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[28px] bg-surface-container px-6 py-5">
+          <span className="inline-flex items-center gap-2 font-medium">
+            <Icon name="code" className="text-primary" />
+            I also write code
+          </span>
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+            {developmentSkills.map((s) => (
+              <li key={s} className={chip}>
+                {s}
               </li>
             ))}
           </ul>

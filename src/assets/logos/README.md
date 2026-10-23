@@ -1,10 +1,6 @@
-Company logos for the Experience section.
+Company logos for the Experience section, one file per company:
+cadt, ebcont, erste-digital, new-work (.svg, .png or .webp).
 
-Drop one file per company here, named exactly:
-
-- cadt.svg (or .png / .webp)
-- ebcont.svg
-- erste-digital.svg
-- new-work.svg
-
-They are picked up automatically. Until a file exists, the section shows the company's initials instead.
+They are picked up automatically by slug. How each one sits in its tile is set
+in `logoTiles` in src/components/sections/Experience.tsx. A company without a
+file shows its initials.

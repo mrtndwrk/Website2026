@@ -23,13 +23,22 @@ function initials(name: string) {
     .join("");
 }
 
+// How each logo sits in its tile. Logos with their own background color get a
+// matching tile; round logos fill the tile; the rest sit on white.
+const logoTiles: Record<string, string> = {
+  cadt: "bg-[#002c48] p-1",
+  "erste-digital": "bg-white",
+  "new-work": "bg-white p-1.5",
+  ebcont: "bg-white p-2.5 shadow-[inset_0_0_0_1px_var(--md-outline-variant)]",
+};
+
 function CompanyLogo({ slug, name, open }: { slug: string; name: string; open: boolean }) {
   const src = logos[slug];
   return (
     <span
       className={`grid size-12 shrink-0 place-items-center overflow-hidden transition-[border-radius] duration-400 ease-spring sm:size-14 ${
         open ? "rounded-[28px]" : "rounded-2xl"
-      } ${src ? "bg-white p-2 shadow-[inset_0_0_0_1px_var(--md-outline-variant)]" : "bg-secondary-container text-on-secondary-container"}`}
+      } ${src ? (logoTiles[slug] ?? "bg-white p-2") : "bg-secondary-container text-on-secondary-container"}`}
     >
       {src ? (
         <img src={src} alt={`${name} logo`} className="max-h-full max-w-full object-contain" />

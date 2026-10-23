@@ -151,3 +151,13 @@ export const lifeCoachCaseStudy = [
     body: "The final phase saw the transition from low-fidelity wireframes to a fully responsive, polished product. To ensure the website could grow alongside Karolina’s practice, I built the site using Elementor. This choice was strategic: it provided the high-end, custom visual feel required for a professional brand while granting the client total autonomy. By delivering a system that is easy to update and maintain, the project achieved a dual success - a sophisticated entry point for new clients and a flexible tool that empowers the business owner to manage her own digital presence without technical barriers.",
   },
 ];
+
+// From the TOOLS and SKILLS sections of the CV.
+export const tools = [
+  { name: "Figma", uses: ["Design", "Prototyping", "Design System", "Wireframing"] },
+  { name: "Claude", uses: ["Research", "Code", "Design", "Agentic Work"] },
+  { name: "Jira/Confluence", uses: ["Documentation", "Project Management"] },
+  { name: "Miro", uses: ["Collaboration", "Sketching"] },
+];
+
+export const developmentSkills = ["HTML", "CSS", "SASS", "JavaScript", "TypeScript", "Git"];
