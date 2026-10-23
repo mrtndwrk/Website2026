@@ -21,7 +21,7 @@ const facts: { icon: IconName; title: string; detail: string; tone: string; icon
   },
   {
     icon: "location_on",
-    title: "Based in Austria",
+    title: "Based in Mattersburg (Burgenland), Austria",
     detail: "German (native), English (C1)",
     tone: "bg-secondary-container text-on-secondary-container",
     iconTone: "text-primary",
