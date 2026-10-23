@@ -23,8 +23,11 @@ export function applyStoredTheme() {
 
 const media = () => window.matchMedia("(prefers-color-scheme: dark)");
 
+/** The theme actually on screen: an explicit data-theme (set by the toggle or by a host page) wins over the system setting. */
 function current(): Theme {
-  return stored() ?? (media().matches ? "dark" : "light");
+  const attr = document.documentElement.dataset.theme;
+  if (attr === "light" || attr === "dark") return attr;
+  return media().matches ? "dark" : "light";
 }
 
 export function useTheme() {
@@ -32,15 +35,20 @@ export function useTheme() {
 
   useEffect(() => {
     const m = media();
-    const onChange = () => {
-      if (!stored()) setTheme(m.matches ? "dark" : "light");
+    const sync = () => setTheme(current());
+    m.addEventListener("change", sync);
+    // Something else may set data-theme too (another toggle, or a page embedding this one).
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    sync();
+    return () => {
+      m.removeEventListener("change", sync);
+      observer.disconnect();
     };
-    m.addEventListener("change", onChange);
-    return () => m.removeEventListener("change", onChange);
   }, []);
 
   const toggle = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
+    const next: Theme = current() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem(KEY, next);

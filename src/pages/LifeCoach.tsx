@@ -25,11 +25,26 @@ export function LifeCoach() {
     <>
       <TopAppBar base="/" fixedActive="work" />
       <main id="main">
-        <section className="pb-12 pt-8">
+        {/* The screenshot comes first, so the card-to-page morph from the home page lands at the top. */}
+        <div className="wrap pt-6">
+          <LinkButton href="/#work" variant="text" icon="arrow_back" className="-ml-3.5 mb-4">
+            All work
+          </LinkButton>
+          <figure className="m-0 overflow-hidden rounded-[32px] bg-primary-container p-[clamp(12px,3vw,32px)] md:rounded-[48px]">
+            <img
+              src={home1600}
+              srcSet={`${home960} 960w, ${home1600} 1600w, ${home2048} 2048w`}
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              alt="Homepage of the finished life coach website"
+              width={1600}
+              height={891}
+              className="block aspect-[2/1] h-auto w-full rounded-[20px] object-cover object-top [view-transition-name:life-coach-shot]"
+            />
+          </figure>
+        </div>
+
+        <section className="pt-12">
           <div className="wrap">
-            <LinkButton href="/#work" variant="text" icon="arrow_back" className="-ml-3.5 mb-6">
-              All work
-            </LinkButton>
             <span className="mb-4 flex h-7 w-fit items-center gap-1 rounded-full bg-primary pl-2 pr-2.5 text-[13px] font-medium text-on-primary">
               <Icon name="public-fill" size={16} />
               Case study
@@ -47,20 +62,6 @@ export function LifeCoach() {
             </dl>
           </div>
         </section>
-
-        <div className="wrap">
-          <figure className="m-0 overflow-hidden rounded-[32px] bg-primary-container p-[clamp(12px,3vw,32px)] md:rounded-[48px]">
-            <img
-              src={home1600}
-              srcSet={`${home960} 960w, ${home1600} 1600w, ${home2048} 2048w`}
-              sizes="(min-width: 1280px) 1200px, 100vw"
-              alt="Homepage of the finished life coach website"
-              width={1600}
-              height={891}
-              className="block h-auto w-full rounded-[20px] [view-transition-name:life-coach-shot]"
-            />
-          </figure>
-        </div>
 
         <article className="wrap grid gap-16 py-18">
           <section className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">

@@ -58,7 +58,7 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
 
   useEffect(() => {
     if (!drawerOpen) return;
-    firstDrawerLink.current?.focus();
+    firstDrawerLink.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeDrawer();
     };
@@ -68,7 +68,9 @@ export function TopAppBar({ base = "", fixedActive }: TopAppBarProps) {
 
   const closeDrawer = () => {
     setDrawerOpen(false);
-    menuButton.current?.focus();
+    // preventScroll: the button sits in the sticky app bar, inside the scroll-padding area,
+    // so a plain focus() makes the browser scroll the page to "reveal" it.
+    menuButton.current?.focus({ preventScroll: true });
   };
 
   const href = (id: string) => (id === "top" ? `${base}#top` : `${base}#${id}`);
@@ -214,7 +216,7 @@ function ColorMenu() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
-        button.current?.focus();
+        button.current?.focus({ preventScroll: true });
       }
     };
     document.addEventListener("pointerdown", onDown);

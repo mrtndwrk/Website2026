@@ -92,10 +92,12 @@ export function themeCss(seedHex: string) {
   const seed = argbFromHex(seedHex);
   const light = block(roles(seed, false));
   const dark = block(roles(seed, true));
+  // :root:root raises specificity one step above app.css's matching rules, so the
+  // override wins wherever the <style> ends up relative to the main stylesheet.
   return (
-    `:root{${light}}` +
-    `@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${dark}}}` +
-    `:root[data-theme="dark"]{${dark}}`
+    `:root:root{${light}}` +
+    `@media (prefers-color-scheme: dark){:root:root:not([data-theme="light"]){${dark}}}` +
+    `:root:root[data-theme="dark"]{${dark}}`
   );
 }
 
