@@ -31,6 +31,8 @@
   --md-error: #b3261e;
   --md-error-on-inverse: #f2b8b5;
   --md-scrim: rgb(0 0 0 / 0.32);
+  /* Height of the sticky top app bar; the hero fills the rest of the screen. */
+  --app-bar-height: 72px;
   /* Feature panels (contact, case study call-to-action) stay dark in both themes. */
   --md-feature: #303030;
   --md-on-feature: #f2f2f2;
@@ -199,6 +201,16 @@ body {
       padding-left: max(16px, env(safe-area-inset-left, 0px));
       padding-right: max(16px, env(safe-area-inset-right, 0px));
     }
+  }
+
+  /* Fills the screen below the app bar. svh is the height with the browser's
+     toolbars showing, so the hero fits on first view and doesn't resize while
+     the mobile address bar collapses (dvh would). vh is the fallback for
+     browsers without svh. min-height lets content grow on very short screens
+     instead of being cut off. */
+  .fill-screen {
+    min-height: calc(100vh - var(--app-bar-height));
+    min-height: calc(100svh - var(--app-bar-height));
   }
 
   /* State layer: hover and press tint in the element's own text color */

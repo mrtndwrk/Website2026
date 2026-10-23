@@ -2,7 +2,7 @@ import { WavyProgress } from "@/components/m3/WavyProgress";
 
 export function Impact() {
   return (
-    <section aria-label="Impact" className="pb-18">
+    <section aria-label="Impact" className="pb-18 pt-4">
       <div className="wrap grid gap-4 md:grid-cols-3">
         <div className="flex flex-col gap-2.5 rounded-[48px_28px_28px_28px] bg-primary-container p-7 text-on-primary-container md:min-h-62">
           <span className="text-[clamp(56px,6vw,80px)] font-semibold leading-none tracking-[-0.04em] tabular-nums">−80%</span>
