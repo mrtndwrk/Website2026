@@ -9,7 +9,7 @@ import { toast } from "sonner@2.0.3";
 
 // Web3Forms public access key (safe to expose; it only allows sending to the
 // email it was created for). Get one at https://web3forms.com
-const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+const WEB3FORMS_ACCESS_KEY = "5a6d88d4-a502-45dc-ab6c-7fedef5295b8";
 
 export function Footer() {
   const [formData, setFormData] = useState({
