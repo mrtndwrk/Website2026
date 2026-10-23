@@ -1,6 +1,6 @@
 import { Icon, type IconName } from "@/components/m3/Icon";
 import { SectionHeader } from "./SectionHeader";
-import { developmentSkills, tools } from "@/content/site";
+import { degreeProjects, developmentSkills, tools } from "@/content/site";
 
 const focusAreas: { icon: IconName; label: string }[] = [
   { icon: "devices", label: "Product design" },
@@ -10,17 +10,18 @@ const focusAreas: { icon: IconName; label: string }[] = [
   { icon: "accessibility_new", label: "Accessibility" },
 ];
 
-const facts: { icon: IconName; title: string; detail: string; tone: string; iconTone: string }[] = [
+const facts: { icon: IconName; title: string; detail: string; tone: string; iconTone: string; bullets?: string[] }[] = [
   {
     icon: "school",
     title: "BSc Software Engineering",
     detail: "University of Applied Sciences Burgenland",
     tone: "bg-tertiary-container text-on-tertiary-container",
     iconTone: "text-tertiary",
+    bullets: degreeProjects,
   },
   {
     icon: "location_on",
-    title: "Based in Austria",
+    title: "Based in Mattersburg (Burgenland), Austria",
     detail: "German (native), English (C1)",
     tone: "bg-secondary-container text-on-secondary-container",
     iconTone: "text-primary",
@@ -63,16 +64,29 @@ export function About() {
               ))}
             </ul>
           </div>
-          <ul className="m-0 grid list-none gap-4 p-0 md:grid-rows-2">
+          <ul className="m-0 flex list-none flex-col gap-4 p-0">
             {facts.map((f) => (
-              <li key={f.title} className={`grid grid-cols-[48px_minmax(0,1fr)] items-center gap-4 rounded-[28px] p-6 ${f.tone}`}>
+              <li
+                key={f.title}
+                className={`grid grid-cols-[48px_minmax(0,1fr)] gap-x-4 rounded-[28px] p-6 ${f.bullets ? "flex-1 content-start" : "items-center"} ${f.tone}`}
+              >
                 <span className={`grid size-12 place-items-center rounded-full bg-surface ${f.iconTone}`}>
                   <Icon name={f.icon} />
                 </span>
-                <span>
+                <span className="self-center">
                   <span className="block text-[17px] font-medium">{f.title}</span>
-                  <span className="block text-[15px] opacity-80">{f.detail}</span>
+                  <span className="block text-[15px]">{f.detail}</span>
                 </span>
+                {f.bullets && (
+                  <div className="col-span-2 mt-5 border-t border-current/20 pt-4">
+                    <p className="m-0 mb-2 text-sm font-medium">Projects during my studies</p>
+                    <ul className="m-0 grid list-disc gap-2 pl-5 text-[15px] leading-relaxed">
+                      {f.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </li>
             ))}
           </ul>

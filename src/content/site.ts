@@ -159,3 +159,9 @@ export const tools = [
 ];
 
 export const developmentSkills = ["HTML", "CSS", "SASS", "JavaScript", "TypeScript", "Git"];
+
+// "EDUCATION" from the CV.
+export const degreeProjects = [
+  "Built a RAG-powered CLI chatbot (using Ollama) that retrieves answers from a PDF knowledge base to resolve 2nd-level support requests through natural conversation.",
+  "Built and A/B-tested prototypes to analyze how UI changes affect addictive behavioral patterns in short-form content apps, and used the findings to propose UX changes that could reduce them.",
+];

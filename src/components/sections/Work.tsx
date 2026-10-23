@@ -55,7 +55,7 @@ export function Work() {
                     Case study
                   </span>
                   <h3 className="m-0 text-[clamp(30px,3.4vw,44px)] font-medium leading-[1.15] tracking-[-0.025em]">{p.title}</h3>
-                  <p className="m-0 text-lg opacity-85">{p.summary}</p>
+                  <p className="m-0 text-lg">{p.summary}</p>
                   <div>
                     <LinkButton href={CASE_STUDY_PATH} icon="arrow_forward">
                       Read case study
@@ -71,7 +71,7 @@ export function Work() {
                     width={960}
                     height={535}
                     loading="lazy"
-                    className="block h-full w-full object-cover object-top"
+                    className="block h-full w-full object-cover object-top [view-transition-name:life-coach-shot]"
                   />
                 </a>
               </article>

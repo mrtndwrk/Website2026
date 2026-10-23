@@ -20,7 +20,7 @@ export function Testimonials() {
               <blockquote className="m-0 flex-1 text-lg leading-relaxed">“{t.quote}”</blockquote>
               <p className="m-0 border-t border-current/20 pt-4 font-medium">
                 {t.role}
-                <span className="block text-sm font-normal opacity-80">Software industry</span>
+                <span className="block text-sm font-normal">Software industry</span>
               </p>
             </li>
           ))}
