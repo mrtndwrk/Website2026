@@ -25,34 +25,32 @@ export function LifeCoach() {
     <>
       <TopAppBar base="/" fixedActive="work" />
       <main id="main">
-        {/* The screenshot comes first, so the card-to-page morph from the home page lands at the top. */}
-        <div className="wrap pt-6">
-          <LinkButton href="/#work" variant="text" icon="arrow_back" className="-ml-3.5 mb-4">
-            All work
-          </LinkButton>
-          <figure className="m-0 overflow-hidden rounded-[32px] bg-primary-container p-[clamp(12px,3vw,32px)] md:rounded-[48px]">
-            <img
-              src={home1600}
-              srcSet={`${home960} 960w, ${home1600} 1600w, ${home2048} 2048w`}
-              sizes="(min-width: 1280px) 1200px, 100vw"
-              alt="Homepage of the finished life coach website"
-              width={1600}
-              height={891}
-              className="block aspect-[2/1] h-auto w-full rounded-[20px] object-cover object-top [view-transition-name:life-coach-shot]"
-            />
-          </figure>
-        </div>
-
-        <section className="pt-12">
+        {/* The first screen shows the start of the case study: back link, title and the screenshot
+            the home page card morphs into. The screenshot's height leaves room for the title. */}
+        <section className="pb-12 pt-6">
           <div className="wrap">
-            <span className="mb-4 flex h-7 w-fit items-center gap-1 rounded-full bg-primary pl-2 pr-2.5 text-[13px] font-medium text-on-primary">
+            <LinkButton href="/#work" variant="text" icon="arrow_back" className="-ml-3.5 mb-4">
+              All work
+            </LinkButton>
+            <span className="mb-3 flex h-7 w-fit items-center gap-1 rounded-full bg-primary pl-2 pr-2.5 text-[13px] font-medium text-on-primary">
               <Icon name="public-fill" size={16} />
               Case study
             </span>
-            <h1 className="m-0 mb-8 max-w-[16ch] text-[clamp(40px,6vw,80px)] font-medium leading-[1.04] tracking-[-0.035em]">
+            <h1 className="m-0 mb-6 max-w-[22ch] text-[clamp(36px,4.6vw,64px)] font-medium leading-[1.06] tracking-[-0.03em]">
               A calm, safe website for a life coach
             </h1>
-            <dl className="m-0 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <figure className="m-0 overflow-hidden rounded-[32px] bg-primary-container p-[clamp(10px,2vw,24px)] md:rounded-[44px]">
+              <img
+                src={home1600}
+                srcSet={`${home960} 960w, ${home1600} 1600w, ${home2048} 2048w`}
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                alt="Homepage of the finished life coach website"
+                width={1600}
+                height={891}
+                className="block aspect-[2/1] w-full rounded-[20px] object-cover object-top [view-transition-name:life-coach-shot] md:aspect-auto md:h-[clamp(240px,calc(100svh-440px),600px)]"
+              />
+            </figure>
+            <dl className="m-0 mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {facts.map((f) => (
                 <div key={f.label} className="rounded-3xl bg-surface-container px-5 py-4">
                   <dt className="text-sm text-on-surface-variant">{f.label}</dt>

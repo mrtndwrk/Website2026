@@ -8,6 +8,12 @@ import { applyStoredTheme } from "@/lib/theme";
 import { applyStoredSeed } from "@/lib/seed";
 import "./styles/app.css";
 
+// Always open the case study at its start, even in browsers that would restore an
+// earlier scroll position for this page.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
+window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
 applyStoredTheme();
 applyStoredSeed();
 installRipple();
