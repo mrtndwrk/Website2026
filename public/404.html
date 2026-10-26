@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Page not found</title>
+  <meta name="robots" content="noindex" />
+  <script>
+    // Fundus invite links have no page of their own on GitHub Pages.
+    (function () {
+      var match = location.pathname.match(/^\/fundus\/join\/([A-Za-z0-9_-]+)\/?$/);
+      if (match) location.replace('/fundus/join/?code=' + match[1]);
+    })();
+  </script>
+  <style>
+    :root { --bg: #ffffff; --text: #131314; --muted: #5f6368; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #131314; --text: #e8eaed; --muted: #bdc1c6; } }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text);
+      font: 17px/1.6 "Google Sans", Roboto, Arial, sans-serif; padding: 16px; box-sizing: border-box; text-align: center; }
+    a { color: var(--text); }
+    p { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <p>This page does not exist.</p>
+    <a href="/">Back to martindworak.com</a>
+  </main>
+</body>
+</html>
