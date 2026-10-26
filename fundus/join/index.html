@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundus: Einladung</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Eine Einladung zu einem geteilten Projekt in Fundus." />
+  <link rel="icon" type="image/png" href="/fundus/icon.png" />
+  <link rel="stylesheet" href="/fundus/fundus.css" />
+</head>
+<body>
+<main>
+  <a class="brand" href="/fundus/"><img src="/fundus/icon.png" alt="" />Fundus</a>
+  <div lang="de" data-lang="de">
+    <h1>Du bist zu einem Projekt eingeladen</h1>
+    <p>Jemand teilt ein Projekt in Fundus mit dir. Öffne diesen Link auf einem Android-Gerät, auf dem Fundus installiert ist.</p>
+    <p data-open hidden><a class="button" href="#">In Fundus öffnen</a></p>
+    <div class="card">
+      <p><strong>Noch keine App?</strong> Fundus ist noch nicht im Play Store. Bitte die Person, die dich eingeladen hat, um die App. Öffne danach diesen Link noch einmal.</p>
+    </div>
+  </div>
+  <div lang="en" data-lang="en" hidden>
+    <h1>You are invited to a project</h1>
+    <p>Someone shares a project in Fundus with you. Open this link on an Android device with Fundus installed.</p>
+    <p data-open hidden><a class="button" href="#">Open in Fundus</a></p>
+    <div class="card">
+      <p><strong>No app yet?</strong> Fundus is not in the Play Store yet. Ask the person who invited you for the app, then open this link again.</p>
+    </div>
+  </div>
+  <footer><a href="/fundus/datenschutz/">Datenschutz / Privacy</a></footer>
+</main>
+<script>
+  // Invite links are /fundus/join/<code>; 404.html sends them here as ?code=.
+  (function () {
+    var english = !/^de\b/i.test(navigator.language || '');
+    document.querySelector('[data-lang="de"]').hidden = english;
+    document.querySelector('[data-lang="en"]').hidden = !english;
+    if (english) document.documentElement.lang = 'en';
+    var code = new URLSearchParams(location.search).get('code');
+    if (!code || !/^[A-Za-z0-9_-]{8,64}$/.test(code)) return;
+    // Opens the app even where the browser did not hand the link over.
+    var intent = 'intent://martindworak.com/fundus/join/' + code +
+      '#Intent;scheme=https;package=com.martindworak.fundus;end';
+    document.querySelectorAll('[data-open]').forEach(function (p) {
+      p.querySelector('a').href = intent;
+      p.hidden = !/Android/i.test(navigator.userAgent);
+    });
+  })();
+</script>
+</body>
+</html>
