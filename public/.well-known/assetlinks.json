@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.martindworak.fundus",
+      "sha256_cert_fingerprints": [
+        "6B:6D:25:BF:B1:D6:41:50:97:57:41:C2:AB:10:CF:D4:BA:E5:A4:3E:23:90:13:05:6D:16:AC:E0:68:17:8A:A2"
+      ]
+    }
+  }
+]

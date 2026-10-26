@@ -1,0 +1,44 @@
+/* Pages of the Fundus app; colours follow the app's theme. */
+:root {
+  --bg: #fff8f4;
+  --surface: #f9ece2;
+  --text: #221a14;
+  --muted: #52443a;
+  --accent: #8b4f17;
+  --on-accent: #ffffff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #19120d;
+    --surface: #261e18;
+    --text: #f0dfd4;
+    --muted: #d7c3b5;
+    --accent: #ffb780;
+    --on-accent: #4e2600;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 44rem; margin: 0 auto; padding: 32px 16px 64px; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.25; }
+h1 { font-size: 2.2rem; margin: 16px 0 8px; }
+h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+p, li { color: var(--text); }
+.muted { color: var(--muted); }
+a { color: var(--accent); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-weight: 600; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+.card { background: var(--surface); border-radius: 24px; padding: 20px; margin: 24px 0; }
+.button {
+  display: inline-block; min-height: 48px; padding: 12px 24px; border-radius: 24px;
+  background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none;
+}
+.button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+nav.lang { margin-top: 8px; }
+footer { margin-top: 48px; font-size: 0.9rem; color: var(--muted); }
