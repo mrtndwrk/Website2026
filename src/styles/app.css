@@ -30,6 +30,8 @@
   --md-inverse-primary: #a8c7fa;
   --md-error: #b3261e;
   --md-error-on-inverse: #f2b8b5;
+  /* Success on the inverse surface (snackbars), next to error-on-inverse. */
+  --md-success-on-inverse: #6dd58c;
   --md-scrim: rgb(0 0 0 / 0.32);
   /* Height of the sticky top app bar; the hero fills the rest of the screen. */
   --app-bar-height: 72px;
@@ -76,6 +78,7 @@
     --md-inverse-primary: #0b57d0;
     --md-error: #f2b8b5;
     --md-error-on-inverse: #b3261e;
+    --md-success-on-inverse: #146c2e;
     --md-feature: #282a2c;
     --md-on-feature: #e3e3e3;
     color-scheme: dark;
@@ -109,6 +112,7 @@
   --md-inverse-primary: #0b57d0;
   --md-error: #f2b8b5;
   --md-error-on-inverse: #b3261e;
+  --md-success-on-inverse: #146c2e;
   --md-feature: #282a2c;
   --md-on-feature: #e3e3e3;
   color-scheme: dark;
@@ -143,6 +147,7 @@
   --color-inverse-primary: var(--md-inverse-primary);
   --color-error: var(--md-error);
   --color-error-on-inverse: var(--md-error-on-inverse);
+  --color-success-on-inverse: var(--md-success-on-inverse);
   --color-feature: var(--md-feature);
   --color-on-feature: var(--md-on-feature);
   --color-feature-accent: var(--md-feature-accent);
@@ -301,6 +306,12 @@ body {
   }
 }
 
+@keyframes pop-in {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
 @keyframes menu-in {
   from {
     opacity: 0;
