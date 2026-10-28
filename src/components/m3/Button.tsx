@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
+import { LoadingIndicator } from "./LoadingIndicator";
 
 type Variant = "filled" | "tonal" | "outlined" | "text";
 type Size = "md" | "lg";
@@ -32,13 +33,14 @@ export function Button({
   variant = "filled",
   size = "md",
   icon,
+  loading = false,
   children,
   className,
   ...rest
-}: Common & ButtonHTMLAttributes<HTMLButtonElement>) {
+}: Common & { loading?: boolean } & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button className={classes(variant, size, className)} {...rest}>
-      {icon && <Icon name={icon} size={20} />}
+    <button className={classes(variant, size, className)} aria-busy={loading || undefined} {...rest}>
+      {loading ? <LoadingIndicator size={20} /> : icon && <Icon name={icon} size={20} />}
       {children}
     </button>
   );

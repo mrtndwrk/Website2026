@@ -74,7 +74,7 @@ export function Contact() {
         snackbar(data.message || "Your message wasn't sent. Please try again.", "error");
         return;
       }
-      snackbar("Message sent. I'll get back to you soon.");
+      snackbar("Message sent. I'll get back to you soon.", "success");
       setForm(empty);
     } catch (error) {
       console.error("Form submission error:", error);
@@ -116,7 +116,14 @@ export function Contact() {
             <SelectField id="contact-topic" name="topic" label="Topic" value={form.topic} onChange={onChange} options={topics} />
             <TextField id="contact-message" name="message" label="Message" multiline value={form.message} onChange={onChange} error={errors.message} required />
             <div>
-              <Button type="submit" size="lg" icon="send" disabled={submitting}>
+              <Button
+                type="submit"
+                size="lg"
+                icon="send"
+                loading={submitting}
+                disabled={submitting}
+                className="min-w-[214px] disabled:!cursor-progress disabled:!opacity-100"
+              >
                 {submitting ? "Sending…" : "Send message"}
               </Button>
             </div>
