@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "com.martindworak.fundus",
       "sha256_cert_fingerprints": [
-        "6B:6D:25:BF:B1:D6:41:50:97:57:41:C2:AB:10:CF:D4:BA:E5:A4:3E:23:90:13:05:6D:16:AC:E0:68:17:8A:A2"
+        "6B:6D:25:BF:B1:D6:41:50:97:57:41:C2:AB:10:CF:D4:BA:E5:A4:3E:23:90:13:05:6D:16:AC:E0:68:17:8A:A2",
+        "2B:6D:1C:DE:45:08:DC:74:7D:EF:CD:57:42:49:7F:B2:D2:24:2D:86:8E:5A:1C:CF:57:98:CB:23:71:7B:7E:8A"
       ]
     }
   }
