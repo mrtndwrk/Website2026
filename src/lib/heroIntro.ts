@@ -1,9 +1,9 @@
 import { shapes, type ShapeName } from "./shapes";
 
-// First-visit intro for the hero: the portrait blooms from a dot through two
+// Intro animation for the hero: the portrait blooms from a dot through two
 // Material shapes, the small shapes pop in, "Complex tools." snaps from a
 // jumble into a clean line, and a wavy line under "Made clear." draws in and
-// straightens. Plays once per visit and never with reduced motion. Only
+// straightens. Plays on every page load, never with reduced motion. Only
 // transforms, opacity and clip-path animate, so nothing shifts and every
 // button works from the first frame.
 //
@@ -11,24 +11,10 @@ import { shapes, type ShapeName } from "./shapes";
 // hero is actually on screen in a visible tab: a page loaded in a background
 // tab, or in a frame that isn't shown yet, would otherwise play it unseen.
 
-const KEY = "hero-intro-played";
 const EMPHASIZED = "cubic-bezier(0.2, 0, 0, 1)";
 
 export function shouldPlayHeroIntro(): boolean {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  try {
-    return sessionStorage.getItem(KEY) !== "1";
-  } catch {
-    return true;
-  }
-}
-
-function markPlayed() {
-  try {
-    sessionStorage.setItem(KEY, "1");
-  } catch {
-    // Storage unavailable: the intro may play again on the next page load.
-  }
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 /** The same polygon as the shape library, scaled around its center. */
@@ -116,31 +102,49 @@ export function playHeroIntro(hero: HTMLElement): () => void {
     frame = requestAnimationFrame(step);
   };
 
-  // Start once the hero is on screen and the tab is in front.
+  // Start once the hero is on screen and the tab is in front. While paused the
+  // intro text and buttons are invisible, so there are safety nets: the first
+  // scroll, tap or key press starts it, and so does a timer that runs while the
+  // tab is in front.
   let started = false;
-  const start = () => {
-    if (started || document.visibilityState !== "visible") return;
-    started = true;
-    markPlayed();
-    running.forEach((a) => a.play());
-    startWave();
+  let fallback = 0;
+  const interactions = ["scroll", "pointerdown", "keydown", "wheel", "touchstart"] as const;
+  const cleanupWaiting = () => {
     observer.disconnect();
     document.removeEventListener("visibilitychange", onVisibility);
+    interactions.forEach((type) => window.removeEventListener(type, startNow));
+    window.clearTimeout(fallback);
+  };
+  const startNow = () => {
+    if (started) return;
+    started = true;
+    cleanupWaiting();
+    running.forEach((a) => a.play());
+    startWave();
+  };
+  const startIfVisible = () => {
+    if (document.visibilityState === "visible") startNow();
   };
   let inView = false;
   const observer = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
-    if (inView) start();
+    if (inView) startIfVisible();
   }, { threshold: 0.3 });
+  const armFallback = () => {
+    window.clearTimeout(fallback);
+    if (document.visibilityState === "visible") fallback = window.setTimeout(startNow, 4000);
+  };
   const onVisibility = () => {
-    if (inView) start();
+    if (inView) startIfVisible();
+    armFallback();
   };
   observer.observe(hero);
   document.addEventListener("visibilitychange", onVisibility);
+  interactions.forEach((type) => window.addEventListener(type, startNow, { passive: true, once: true }));
+  armFallback();
 
   return () => {
-    observer.disconnect();
-    document.removeEventListener("visibilitychange", onVisibility);
+    cleanupWaiting();
     running.forEach((a) => a.cancel());
     cancelAnimationFrame(frame);
     if (svg) svg.style.opacity = "0";
