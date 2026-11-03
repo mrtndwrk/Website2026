@@ -20,7 +20,7 @@
   <p>Martin Dworak<br />E-Mail: <a href="mailto:martin.dworak.dev@gmail.com">martin.dworak.dev@gmail.com</a></p>
 
   <h2>Kurz gesagt</h2>
-  <p>Fundus speichert deine Projekte und Einträge auf deinem Gerät. Für die App brauchst du kein Konto. Es gibt keine Werbung, keine Analyse und kein Tracking. Daten verlassen dein Gerät nur, wenn du eine der unten beschriebenen Funktionen verwendest.</p>
+  <p>Fundus speichert deine Projekte und Einträge auf deinem Gerät. Für die App brauchst du kein Konto. Die kostenlose Version zeigt Werbung von Google AdMob (Abschnitt 5); mit Fundus Premium gibt es keine Werbung (Abschnitt 6). Deine Einträge, Fotos, Sprachnotizen, Dateien und Suchen bekommt dafür niemand. Es gibt keine eigene Analyse. Daten verlassen dein Gerät nur bei den unten beschriebenen Funktionen.</p>
 
   <h2>1. Daten auf deinem Gerät</h2>
   <p>Projekte, Einträge, Fotos, Sprachnotizen, Dateien und Orte liegen im Speicher der App auf deinem Gerät. Die Texterkennung in Fotos (Google ML Kit), das Erkennen, was auf Fotos zu sehen ist (Gemini Nano von Android oder Google ML Kit), und die Abschrift von Sprachnotizen (Whisper) laufen ebenfalls auf dem Gerät. Fotos verlassen dafür das Gerät nicht. Die Diagnosedaten, die ML Kit sonst an Google senden würde, sind in der App abgeschaltet.</p>
@@ -45,20 +45,38 @@
   <h2>4. Weitere Funktionen mit Internet</h2>
   <ul>
     <li><strong>Sprachmodell:</strong> Für die Abschrift lädt die App einmalig ein Sprachmodell von Hugging Face (huggingface.co). Dabei wird deine IP-Adresse übertragen, sonst nichts.</li>
-    <li><strong>Suche nach Bedeutung:</strong> Für die Suche nach Bedeutung und für Antworten auf Fragen lädt die App auf Wunsch Modelle von Hugging Face (huggingface.co). Dabei wird deine IP-Adresse übertragen, sonst nichts. Suche und Antworten laufen auf dem Gerät; auf Geräten mit Gemini Nano schreibt das Modell von Android die Antworten, ebenfalls auf dem Gerät. Einträge und Fragen verlassen das Gerät nicht.</li>
-    <li><strong>Fotos nach Inhalt finden:</strong> Damit die Suche Fotos nach dem findet, was sie zeigen, lädt die App auf Wunsch ein Bildmodell von Hugging Face (huggingface.co). Dabei wird deine IP-Adresse übertragen, sonst nichts. Die Fotos werden nur auf dem Gerät angesehen und verlassen es dafür nicht.</li>
+    <li><strong>Suche nach Bedeutung (Premium):</strong> Für die Suche nach Bedeutung und für Antworten auf Fragen lädt die App auf Wunsch Modelle von Hugging Face (huggingface.co). Dabei wird deine IP-Adresse übertragen, sonst nichts. Suche und Antworten laufen auf dem Gerät; auf Geräten mit Gemini Nano schreibt das Modell von Android die Antworten, ebenfalls auf dem Gerät. Einträge und Fragen verlassen das Gerät nicht.</li>
+    <li><strong>Fotos nach Inhalt finden (Premium):</strong> Damit die Suche Fotos nach dem findet, was sie zeigen, lädt die App auf Wunsch ein Bildmodell von Hugging Face (huggingface.co). Dabei wird deine IP-Adresse übertragen, sonst nichts. Die Fotos werden nur auf dem Gerät angesehen und verlassen es dafür nicht.</li>
     <li><strong>Kartenvorschau:</strong> Karten von Orten laden Kartenkacheln von der OpenStreetMap Foundation (tile.openstreetmap.org). Dabei werden deine IP-Adresse und der gezeigte Kartenausschnitt übertragen.</li>
     <li><strong>Ortssuche:</strong> Die Suche nach Orten nutzt den Geocoder von Android, der den Suchtext an Google sendet. „Aktuellen Standort verwenden“ sendet deine Position, um ihre Adresse zu finden. Den Standort liest die App nur, wenn du das antippst.</li>
     <li><strong>Google-Maps-Links:</strong> Geteilte Kurzlinks (maps.app.goo.gl) löst die App bei Google auf, um den Ort zu lesen.</li>
   </ul>
 
-  <h2>5. Berechtigungen</h2>
-  <p>Mikrofon für Sprachnotizen, Standort nur auf Wunsch für Orte, Internet für die oben genannten Funktionen. Fotos und Dateien wählst du selbst über die Auswahl von Android aus.</p>
+  <h2>5. Werbung (kostenlose Version)</h2>
+  <p>In der kostenlosen Version zeigt die App Anzeigen über Google AdMob. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Die Anzeigen erscheinen in der Projektliste, in der Zeitleiste eines Projekts und in den Suchergebnissen und sind als Anzeige gekennzeichnet. Dafür erhält Google:</p>
+  <ul>
+    <li>die Werbe-ID deines Geräts,</li>
+    <li>deine IP-Adresse und daraus den ungefähren Standort,</li>
+    <li>Angaben zum Gerät und zur App, etwa Modell, Android-Version und Sprache,</li>
+    <li>wie du mit Anzeigen umgehst, etwa ob du eine Anzeige siehst oder antippst,</li>
+    <li>Diagnosedaten des Werbe-SDK, etwa Abstürze und Ladezeiten.</li>
+  </ul>
+  <p>Inhalte deiner Projekte, Fotos, Sprachnotizen, Dateien, Orte und Suchbegriffe gehen nicht an Google und werden nicht für Werbung verwendet.</p>
+  <p>Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz fragt dich die App nach der Einrichtung über die Einwilligungslösung von Google (User Messaging Platform), ob Google Daten für personalisierte Werbung verwenden darf. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 165 Abs. 3 TKG 2021). Ohne Einwilligung zeigt AdMob nur eingeschränkte Anzeigen, die nicht auf dich zugeschnitten sind; dafür nutzt Google die Daten nur, soweit es für das Ausliefern, die Abrechnung und gegen Betrug nötig ist. Deine Auswahl änderst oder widerrufst du jederzeit in der App unter „Einstellungen“, „Datenschutzoptionen“. Die Werbe-ID kannst du in den Android-Einstellungen unter „Datenschutz“, „Anzeigen“ zurücksetzen oder löschen.</p>
+  <p>Google verarbeitet diese Daten auch in eigener Verantwortung, dazu: <a href="https://policies.google.com/technologies/partner-sites?hl=de">So verwendet Google Informationen von Websites und Apps, die Google-Dienste nutzen</a>. Dabei können Daten an Google LLC in den USA gehen; Google ist nach dem EU-US Data Privacy Framework zertifiziert.</p>
+  <p>Ohne Internet und mit Fundus Premium lädt die App keine Anzeigen.</p>
 
-  <h2>6. Deine Rechte</h2>
+  <h2>6. Fundus Premium (optional)</h2>
+  <p>Fundus Premium ist ein Abo, das die Werbung entfernt und die Suche nach Bedeutung, das Finden von Fotos nach ihrem Inhalt und Antworten auf Fragen freischaltet. Du kaufst und verwaltest es über Google Play; die Zahlung und deine Zahlungsdaten verarbeitet Google nach seiner eigenen Datenschutzerklärung. Ich erhalte von Google nur Verkaufsberichte mit Bestellnummer, Land, Preis und Status des Abos, nicht deinen Namen oder deine Zahlungsdaten.</p>
+  <p>Damit die App weiß, ob dein Abo gültig ist, schickt sie nach einem Kauf und danach etwa einmal am Tag die Kennung des Kaufs (das Kauf-Token) an eine Funktion auf meinem Server bei Supabase (siehe Abschnitt 3), die bei Google nachfragt. Die Funktion speichert das Token und das Ergebnis nicht; in den Server-Protokollen fällt nur die IP-Adresse an. Das Ergebnis speichert die App auf deinem Gerät. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (der Abo-Vertrag). Die Bedingungen des Abos stehen unter <a href="/fundus/bedingungen/">Bedingungen</a>.</p>
+
+  <h2>7. Berechtigungen</h2>
+  <p>Mikrofon für Sprachnotizen, Standort nur auf Wunsch für Orte, Internet für die oben genannten Funktionen. In der kostenlosen Version liest die App die Werbe-ID (Abschnitt 5). Fotos und Dateien wählst du selbst über die Auswahl von Android aus.</p>
+
+  <h2>8. Deine Rechte</h2>
   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreib mir dazu eine E-Mail. Du kannst dich auch bei der österreichischen Datenschutzbehörde beschweren (<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
 
-  <h2>7. Änderungen</h2>
+  <h2>9. Änderungen</h2>
   <p>Wenn sich die App ändert, passe ich diese Erklärung an. Es gilt die hier veröffentlichte Fassung.</p>
 
   <hr />
@@ -71,7 +89,7 @@
     <p>Martin Dworak<br />Email: <a href="mailto:martin.dworak.dev@gmail.com">martin.dworak.dev@gmail.com</a></p>
 
     <h2>In short</h2>
-    <p>Fundus keeps your projects and entries on your device. You need no account to use the app. There are no ads, no analytics and no tracking. Data only leaves your device when you use one of the features described below.</p>
+    <p>Fundus keeps your projects and entries on your device. You need no account to use the app. The free version shows ads from Google AdMob (section 5); Fundus Premium has no ads (section 6). Nobody gets your entries, photos, voice memos, files or searches for this. There is no analytics of my own. Data only leaves your device with the features described below.</p>
 
     <h2>1. Data on your device</h2>
     <p>Projects, entries, photos, voice memos, files and places are stored in the app's storage on your device. Text recognition in photos (Google ML Kit), recognizing what photos show (Android's Gemini Nano or Google ML Kit) and transcription of voice memos (Whisper) also run on the device. Photos do not leave the device for this. The diagnostics ML Kit would otherwise send to Google are turned off in the app.</p>
@@ -96,20 +114,38 @@
     <h2>4. Other online features</h2>
     <ul>
       <li><strong>Speech model:</strong> for transcription, the app downloads a speech model from Hugging Face (huggingface.co) once. Only your IP address is sent.</li>
-      <li><strong>Search by meaning:</strong> for search by meaning and answers to questions, the app downloads models from Hugging Face (huggingface.co) when you ask for it. Only your IP address is sent. Search and answers run on the device; on devices with Gemini Nano, Android's model writes the answers, also on the device. Entries and questions do not leave the device.</li>
-      <li><strong>Finding photos by what they show:</strong> so that the search finds photos by what is in them, the app downloads an image model from Hugging Face (huggingface.co) when you ask for it. Only your IP address is sent. The photos are only looked at on the device and do not leave it for this.</li>
+      <li><strong>Search by meaning (Premium):</strong> for search by meaning and answers to questions, the app downloads models from Hugging Face (huggingface.co) when you ask for it. Only your IP address is sent. Search and answers run on the device; on devices with Gemini Nano, Android's model writes the answers, also on the device. Entries and questions do not leave the device.</li>
+      <li><strong>Finding photos by what they show (Premium):</strong> so that the search finds photos by what is in them, the app downloads an image model from Hugging Face (huggingface.co) when you ask for it. Only your IP address is sent. The photos are only looked at on the device and do not leave it for this.</li>
       <li><strong>Map previews:</strong> maps of places load map tiles from the OpenStreetMap Foundation (tile.openstreetmap.org). Your IP address and the area shown are sent.</li>
       <li><strong>Place search:</strong> searching for places uses Android's geocoder, which sends the search text to Google. "Use current location" sends your position to find its address. The app only reads your location when you tap it.</li>
       <li><strong>Google Maps links:</strong> shared short links (maps.app.goo.gl) are resolved at Google to read the place.</li>
     </ul>
 
-    <h2>5. Permissions</h2>
-    <p>Microphone for voice memos, location only on request for places, internet for the features above. You pick photos and files yourself through Android's picker.</p>
+    <h2>5. Ads (free version)</h2>
+    <p>In the free version, the app shows ads through Google AdMob. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. The ads appear in the project list, in a project's timeline and in search results, and are marked as ads. For this, Google receives:</p>
+    <ul>
+      <li>your device's advertising ID,</li>
+      <li>your IP address and the approximate location derived from it,</li>
+      <li>details about the device and the app, such as model, Android version and language,</li>
+      <li>how you interact with ads, such as whether you see or tap one,</li>
+      <li>diagnostics of the ad SDK, such as crashes and loading times.</li>
+    </ul>
+    <p>The content of your projects, photos, voice memos, files, places and search terms is not sent to Google and is not used for ads.</p>
+    <p>In the European Economic Area, the United Kingdom and Switzerland, the app asks after setup, through Google's consent solution (User Messaging Platform), whether Google may use data for personalised ads. The legal basis is your consent (Art. 6(1)(a) GDPR, § 165(3) of the Austrian Telecommunications Act 2021). Without consent, AdMob only shows limited ads that are not tailored to you; Google then only uses the data as far as needed to serve and count ads and to prevent fraud. You change or withdraw your choice at any time in the app under "Settings", "Privacy choices". You can reset or delete the advertising ID in Android's settings under "Privacy", "Ads".</p>
+    <p>Google also processes this data as a controller in its own right, see <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites or apps that use its services</a>. Data may go to Google LLC in the USA; Google is certified under the EU-US Data Privacy Framework.</p>
+    <p>Without internet and with Fundus Premium, the app loads no ads.</p>
 
-    <h2>6. Your rights</h2>
+    <h2>6. Fundus Premium (optional)</h2>
+    <p>Fundus Premium is a subscription that removes the ads and unlocks search by meaning, finding photos by what they show, and answers to questions. You buy and manage it through Google Play; Google processes the payment and your payment details under its own privacy policy. From Google I only receive sales reports with the order number, country, price and the subscription's status, not your name or payment details.</p>
+    <p>So that the app knows whether your subscription is valid, after a purchase and then about once a day it sends the purchase's identifier (the purchase token) to a function on my server at Supabase (see section 3), which asks Google. The function does not store the token or the result; the server logs only contain the IP address. The app stores the result on your device. The legal basis is Art. 6(1)(b) GDPR (the subscription contract). The subscription's terms are at <a href="/fundus/bedingungen/#english">Terms</a>.</p>
+
+    <h2>7. Permissions</h2>
+    <p>Microphone for voice memos, location only on request for places, internet for the features above. In the free version, the app reads the advertising ID (section 5). You pick photos and files yourself through Android's picker.</p>
+
+    <h2>8. Your rights</h2>
     <p>You have the right to access, rectification, erasure, restriction of processing, data portability and objection. Send me an email for any of them. You can also complain to the Austrian Data Protection Authority (<a href="https://www.dsb.gv.at">dsb.gv.at</a>).</p>
 
-    <h2>7. Changes</h2>
+    <h2>9. Changes</h2>
     <p>When the app changes, I update this policy. The version published here applies.</p>
   </section>
 
