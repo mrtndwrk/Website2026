@@ -6,6 +6,10 @@ import { shapes, type ShapeName } from "./shapes";
 // straightens. Plays once per visit and never with reduced motion. Only
 // transforms, opacity and clip-path animate, so nothing shifts and every
 // button works from the first frame.
+//
+// The intro is set to its first frame right away but held paused until the
+// hero is actually on screen in a visible tab: a page loaded in a background
+// tab, or in a frame that isn't shown yet, would otherwise play it unseen.
 
 const KEY = "hero-intro-played";
 const EMPHASIZED = "cubic-bezier(0.2, 0, 0, 1)";
@@ -38,13 +42,18 @@ function scaled(name: ShapeName, factor: number): string {
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
-/** Starts the intro on the hero's elements and returns a function that stops it. */
+/**
+ * Puts the hero in the intro's first frame, plays it once the hero is visible,
+ * and returns a function that stops it.
+ */
 export function playHeroIntro(hero: HTMLElement): () => void {
-  markPlayed();
   const spring = getComputedStyle(document.documentElement).getPropertyValue("--ease-spring").trim() || EMPHASIZED;
   const running: Animation[] = [];
   const play = (el: Element | null, frames: Keyframe[], options: KeyframeAnimationOptions) => {
-    if (el) running.push(el.animate(frames, { fill: "backwards", ...options }));
+    if (!el) return;
+    const animation = el.animate(frames, { fill: "backwards", ...options });
+    animation.pause(); // held at the first frame until the hero is visible
+    running.push(animation);
   };
 
   // 1. Portrait blooms from a dot, through clover and sunny, into its cookie shape.
@@ -86,7 +95,8 @@ export function playHeroIntro(hero: HTMLElement): () => void {
   let frame = 0;
   const svg = hero.querySelector<SVGSVGElement>("[data-intro=wave]");
   const path = svg?.querySelector("path");
-  if (svg && path) {
+  const startWave = () => {
+    if (!svg || !path) return;
     const start = performance.now() + 650;
     const step = (now: number) => {
       const t = now - start;
@@ -104,9 +114,33 @@ export function playHeroIntro(hero: HTMLElement): () => void {
       else svg.style.opacity = "0";
     };
     frame = requestAnimationFrame(step);
-  }
+  };
+
+  // Start once the hero is on screen and the tab is in front.
+  let started = false;
+  const start = () => {
+    if (started || document.visibilityState !== "visible") return;
+    started = true;
+    markPlayed();
+    running.forEach((a) => a.play());
+    startWave();
+    observer.disconnect();
+    document.removeEventListener("visibilitychange", onVisibility);
+  };
+  let inView = false;
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    if (inView) start();
+  }, { threshold: 0.3 });
+  const onVisibility = () => {
+    if (inView) start();
+  };
+  observer.observe(hero);
+  document.addEventListener("visibilitychange", onVisibility);
 
   return () => {
+    observer.disconnect();
+    document.removeEventListener("visibilitychange", onVisibility);
     running.forEach((a) => a.cancel());
     cancelAnimationFrame(frame);
     if (svg) svg.style.opacity = "0";
