@@ -1,0 +1,114 @@
+import { shapes, type ShapeName } from "./shapes";
+
+// First-visit intro for the hero: the portrait blooms from a dot through two
+// Material shapes, the small shapes pop in, "Complex tools." snaps from a
+// jumble into a clean line, and a wavy line under "Made clear." draws in and
+// straightens. Plays once per visit and never with reduced motion. Only
+// transforms, opacity and clip-path animate, so nothing shifts and every
+// button works from the first frame.
+
+const KEY = "hero-intro-played";
+const EMPHASIZED = "cubic-bezier(0.2, 0, 0, 1)";
+
+export function shouldPlayHeroIntro(): boolean {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    return sessionStorage.getItem(KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
+
+function markPlayed() {
+  try {
+    sessionStorage.setItem(KEY, "1");
+  } catch {
+    // Storage unavailable: the intro may play again on the next page load.
+  }
+}
+
+/** The same polygon as the shape library, scaled around its center. */
+function scaled(name: ShapeName, factor: number): string {
+  return shapes[name].replace(/(-?[\d.]+)% (-?[\d.]+)%/g, (_, x, y) => {
+    const sx = 50 + (parseFloat(x) - 50) * factor;
+    const sy = 50 + (parseFloat(y) - 50) * factor;
+    return `${sx.toFixed(2)}% ${sy.toFixed(2)}%`;
+  });
+}
+
+const rand = (min: number, max: number) => min + Math.random() * (max - min);
+
+/** Starts the intro on the hero's elements and returns a function that stops it. */
+export function playHeroIntro(hero: HTMLElement): () => void {
+  markPlayed();
+  const spring = getComputedStyle(document.documentElement).getPropertyValue("--ease-spring").trim() || EMPHASIZED;
+  const running: Animation[] = [];
+  const play = (el: Element | null, frames: Keyframe[], options: KeyframeAnimationOptions) => {
+    if (el) running.push(el.animate(frames, { fill: "backwards", ...options }));
+  };
+
+  // 1. Portrait blooms from a dot, through clover and sunny, into its cookie shape.
+  play(hero.querySelector("[data-intro=portrait]"), [
+    { clipPath: scaled("circle", 0.06) },
+    { clipPath: scaled("clover", 0.7), offset: 0.35 },
+    { clipPath: scaled("sunny", 1.05), offset: 0.7 },
+    { clipPath: shapes.cookie9 },
+  ], { duration: 1000, delay: 100, easing: EMPHASIZED });
+  // The image rests at scale 1.04 (set in the component), so the zoom ends there.
+  play(hero.querySelector("[data-intro=portrait] img"), [{ scale: 1.3 }, { scale: 1.04 }], { duration: 1100, delay: 100, easing: EMPHASIZED });
+
+  // 1. The small shapes pop in one by one.
+  hero.querySelectorAll("[data-intro=piece]").forEach((el, i) =>
+    play(el, [{ scale: 0, rotate: "-120deg" }, { scale: 1, rotate: "0deg" }], { duration: 700, delay: 650 + i * 130, easing: spring }),
+  );
+
+  // 3. "Complex tools." starts jumbled and snaps into line, letters in random order.
+  const chars = [...hero.querySelectorAll("[data-intro=char]")];
+  const order = chars.map((_, i) => i).sort(() => Math.random() - 0.5);
+  chars.forEach((el, i) =>
+    play(el, [
+      { translate: `${rand(-14, 14)}px ${rand(-16, 16)}px`, rotate: `${rand(-35, 35)}deg`, opacity: 0.35 },
+      { translate: "0 0", rotate: "0deg", opacity: 1 },
+    ], { duration: 650, delay: order.indexOf(i) * 28, easing: spring }),
+  );
+
+  // 3. "Made clear." rises in, crisp.
+  hero.querySelectorAll("[data-intro=clear-word]").forEach((el, i) =>
+    play(el, [{ opacity: 0, translate: "0 0.4em" }, { opacity: 1, translate: "0 0" }], { duration: 500, delay: 450 + i * 90, easing: EMPHASIZED }),
+  );
+
+  // Intro text, buttons and the shape hint follow.
+  play(hero.querySelector("[data-intro=lead]"), [{ opacity: 0, translate: "0 12px" }, { opacity: 1, translate: "0 0" }], { duration: 500, delay: 900, easing: EMPHASIZED });
+  play(hero.querySelector("[data-intro=actions]"), [{ opacity: 0, translate: "0 12px" }, { opacity: 1, translate: "0 0" }], { duration: 500, delay: 990, easing: EMPHASIZED });
+  play(hero.querySelector("[data-intro=hint]"), [{ opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1 }], { duration: 400, delay: 1300, easing: spring });
+
+  // 3. The wavy line under "Made clear." draws in, then straightens and fades.
+  let frame = 0;
+  const svg = hero.querySelector<SVGSVGElement>("[data-intro=wave]");
+  const path = svg?.querySelector("path");
+  if (svg && path) {
+    const start = performance.now() + 650;
+    const step = (now: number) => {
+      const t = now - start;
+      if (t >= 0) {
+        const draw = 1 - Math.pow(1 - Math.min(1, t / 450), 3);
+        const flatten = Math.min(1, Math.max(0, (t - 550) / 500));
+        const amplitude = 5 * Math.pow(1 - flatten, 3);
+        const end = 300 * draw;
+        let d = "";
+        for (let x = 0; x <= end; x += 3) d += `${x ? "L" : "M"}${x} ${(7 + amplitude * Math.sin(x / 9)).toFixed(2)}`;
+        path.setAttribute("d", d);
+        svg.style.opacity = t > 1350 ? String(Math.max(0, 1 - (t - 1350) / 400)) : "1";
+      }
+      if (t < 1800) frame = requestAnimationFrame(step);
+      else svg.style.opacity = "0";
+    };
+    frame = requestAnimationFrame(step);
+  }
+
+  return () => {
+    running.forEach((a) => a.cancel());
+    cancelAnimationFrame(frame);
+    if (svg) svg.style.opacity = "0";
+  };
+}
